@@ -1,0 +1,332 @@
+---
+/**
+ * Cotação no visual que o responsável pediu por imagem (docs/BRIEFING.md, "Cotação e rodapé").
+ * Substitui a estrutura fixa do padrão (PROMPT-PADRAO-LP 4.1.4).
+ *
+ * Painel azul com o texto, que no desktop sangra até a borda esquerda da tela, e cartão branco com o formulário.
+ * No celular ficam empilhados, com o texto antes. O formulário é sempre o que vem no slot: shortcode no
+ * WordPress, componente provisório na Vercel.
+ * Sem o botão "Chamar no WhatsApp": o briefing decidiu não usar WhatsApp.
+ */
+import Icon from './Icon.astro'
+import { quote } from '../data/content'
+import { site } from '../data/site'
+---
+
+<section
+  id="cotacao"
+  class="seam-end z-[1] overflow-hidden bg-[#eef5fd] pt-8 pb-10 lg:-scroll-mt-14 lg:pt-20 lg:pb-[5.25rem]"
+>
+  {/* Fitas de luz no canto de cima e pontos nas margens */}
+  <svg
+    class="pointer-events-none absolute top-0 right-0 hidden h-[7.4rem] w-[30.6rem] lg:block"
+    viewBox="0 0 542 130"
+    fill="none"
+    stroke="url(#cotacao-fita)"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient
+        id="cotacao-fita"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="0"
+        x2="542"
+        y2="0"
+      >
+        <stop stop-color="#8ccbfa" stop-opacity="0.1"></stop>
+        <stop offset="0.15" stop-color="#8ccbfa" stop-opacity="0.12"></stop>
+        <stop offset="0.38" stop-color="#7cc2f9" stop-opacity="0.8"></stop>
+        <stop offset="0.7" stop-color="#5cb0f5"></stop>
+        <stop offset="1" stop-color="#74bdf7"></stop>
+      </linearGradient>
+      <linearGradient id="cotacao-fita-luz">
+        <stop stop-color="#9ccffb" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#9ccffb" stop-opacity="0.4"></stop>
+      </linearGradient>
+      <filter id="cotacao-fita-brilho" x="-5%" y="-40%" width="110%" height="180%">
+        <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+      </filter>
+    </defs>
+    <path
+      d="M250 21C330 26 375 40 401 50C450 66 490 76 542 78V116C490 103 445 82 401 61.7C370 47 330 32 250 28Z"
+      fill="url(#cotacao-fita-luz)"
+      stroke="none"
+    ></path>
+    <g filter="url(#cotacao-fita-brilho)" stroke-width="9" stroke-opacity="0.3">
+      <path d="M3 88C60 55 120 26 201 21C270 17 335 28 401 50C450 66 490 76 542 78"></path>
+      <path d="M75 67C135 42 190 28 258 27.7C320 28 365 45 401 61.7C445 82 490 103 542 116"></path>
+    </g>
+    <g stroke-width="2.2">
+      <path d="M3 88C60 55 120 26 201 21C270 17 335 28 401 50C450 66 490 76 542 78"></path>
+      <path d="M75 67C135 42 190 28 258 27.7C320 28 365 45 401 61.7C445 82 490 103 542 116"></path>
+    </g>
+    <path
+      d="M15 37C75 17 135 5 201 5C262 6 315 20 365 40C420 63 480 96 542 109M0 72C60 45 130 27 215 24C285 22 340 32 400 54C450 70 495 80 542 82"
+      stroke-width="1.4"
+      stroke-opacity="0.6"
+    ></path>
+  </svg>
+  <span aria-hidden="true" class="quote-dots quote-dots--left"></span>
+  <span aria-hidden="true" class="quote-dots quote-dots--right"></span>
+
+  <div class="relative">
+    <div class="mx-auto grid max-w-top gap-4 px-3 sm:px-6 lg:grid-cols-[minmax(0,550fr)_minmax(0,810fr)] lg:gap-0 lg:px-10">
+      {/* Painel azul: no desktop a forma se mede pela tela, e não pela coluna, para sangrar à esquerda */}
+      <div class="relative px-5 pt-8 pb-24 sm:px-10 lg:static lg:px-0 lg:pt-[3.9rem] lg:pb-[5.5rem] xl:pl-5">
+        <span aria-hidden="true" class="quote-glow"></span>
+        <div class="quote-shape" aria-hidden="true">
+          <div class="quote-art">
+            <span class="quote-dots quote-dots--panel"></span>
+            <svg
+              class="absolute inset-x-0 bottom-0 h-[4.25rem] w-full overflow-visible lg:h-[6.8rem]"
+              viewBox="0 640 672 119"
+              preserveAspectRatio="none"
+              fill="none"
+            >
+              <defs>
+                <linearGradient
+                  id="cotacao-onda-a"
+                  gradientUnits="userSpaceOnUse"
+                  x1="0"
+                  y1="0"
+                  x2="672"
+                  y2="0"
+                >
+                  <stop stop-color="#3c9be6" stop-opacity="0.85"></stop>
+                  <stop offset="0.38" stop-color="#6cc6fb"></stop>
+                  <stop offset="0.6" stop-color="#4bb0f3" stop-opacity="0.75"></stop>
+                  <stop offset="0.79" stop-color="#2b8fdc" stop-opacity="0"></stop>
+                </linearGradient>
+                <linearGradient
+                  id="cotacao-onda-b"
+                  gradientUnits="userSpaceOnUse"
+                  x1="0"
+                  y1="0"
+                  x2="672"
+                  y2="0"
+                >
+                  <stop stop-color="#2b8fdc" stop-opacity="0.8"></stop>
+                  <stop offset="0.4" stop-color="#7ccffc"></stop>
+                  <stop offset="0.65" stop-color="#58b6f6" stop-opacity="0.9"></stop>
+                  <stop offset="0.9" stop-color="#3c9be6" stop-opacity="0.75"></stop>
+                </linearGradient>
+                <linearGradient id="cotacao-onda-luz">
+                  <stop stop-color="#0a66b4" stop-opacity="0.5"></stop>
+                  <stop offset="0.6" stop-color="#0a66b4" stop-opacity="0.45"></stop>
+                  <stop offset="1" stop-color="#0a66b4" stop-opacity="0"></stop>
+                </linearGradient>
+                <linearGradient id="cotacao-onda-canto" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#0a66b4" stop-opacity="0.1"></stop>
+                  <stop offset="1" stop-color="#0a66b4" stop-opacity="0.65"></stop>
+                </linearGradient>
+                <filter id="cotacao-onda-brilho" x="-5%" y="-60%" width="110%" height="220%">
+                  <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+                </filter>
+              </defs>
+              <path
+                d="M-5 691C35 686 85 692 130 705C180 719 225 732 283 732.7C345 733 420 708 480 679V760H-5Z"
+                fill="url(#cotacao-onda-luz)"
+              ></path>
+              <path
+                d="M260 748C280 752 300 754 317 754C380 755 440 735 500 706.7C545 684 590 655 640 617C660 602 680 586 700 570V760H260Z"
+                fill="url(#cotacao-onda-canto)"
+              ></path>
+              <g filter="url(#cotacao-onda-brilho)" stroke-width="8" stroke-opacity="0.45">
+                <path
+                  d="M60 700C130 706 215 734 290 740C350 742 420 722 480 693"
+                  stroke="url(#cotacao-onda-a)"
+                ></path>
+                <path
+                  d="M200 732C250 748 290 754 340 753C400 750 460 728 520 696"
+                  stroke="url(#cotacao-onda-b)"
+                ></path>
+              </g>
+              <g stroke-width="1.7">
+                <path
+                  d="M-5 691C35 686 85 692 130 705C180 719 225 732 283 732.7C345 733 420 708 480 679C525 657 570 628 620 596"
+                  stroke="url(#cotacao-onda-a)"
+                  vector-effect="non-scaling-stroke"
+                ></path>
+                <path
+                  d="M-5 722C30 712 75 708 117 713C190 721 235 752 317 754C380 755 440 735 500 706.7C545 684 590 655 640 617C660 602 680 586 700 570"
+                  stroke="url(#cotacao-onda-b)"
+                  vector-effect="non-scaling-stroke"
+                ></path>
+                <path
+                  d="M-5 738C40 720 80 714 117 716C185 719 240 745 300 755C330 760 360 762 390 761"
+                  stroke="url(#cotacao-onda-b)"
+                  vector-effect="non-scaling-stroke"
+                ></path>
+              </g>
+              <g stroke="url(#cotacao-onda-a)" stroke-width="1" stroke-opacity="0.5">
+                <path
+                  d="M-5 700C40 695 90 699 140 711C190 723 230 737 290 737C350 737 430 712 490 683C530 664 565 642 610 614"
+                  vector-effect="non-scaling-stroke"
+                ></path>
+                <path
+                  d="M-5 712C35 704 80 703 125 713C185 727 245 748 312 749C385 750 450 722 510 690C550 668 580 648 620 622"
+                  vector-effect="non-scaling-stroke"
+                ></path>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative">
+          <p class="flex items-center gap-4 font-sans text-[13px] font-bold tracking-[0.12em] text-neutral-light uppercase sm:text-[15px] lg:text-[13px] xl:gap-[1.4rem] xl:text-[clamp(14px,1.24vw,18.6px)]">
+            <span aria-hidden="true" class="h-5 w-[5px] shrink-0 bg-[#1b81f0] xl:h-[1.4rem]"></span>
+            {quote.eyebrow}
+          </p>
+
+          <h2 class="mt-4 font-display text-[1.8rem] leading-[1.12] font-extrabold tracking-[-0.02em] text-neutral-light sm:text-[2.4rem] lg:mt-5 lg:max-w-[10.7em] lg:text-[clamp(1.8rem,2.95vw,2.78rem)] lg:text-wrap">
+            {quote.title}
+          </h2>
+
+          <span
+            aria-hidden="true"
+            class="mt-5 block h-[5px] w-16 rounded-full bg-[#1c7eec] xl:mt-[1.4rem] xl:w-[4.4rem]"
+          ></span>
+
+          <p class="mt-5 font-sans text-[15px] leading-[1.55] font-medium text-neutral-light/95 sm:text-base lg:max-w-[19rem] lg:text-sm lg:text-balance xl:max-w-[28em] xl:text-[clamp(14px,1.11vw,16.8px)]">
+            {quote.text}
+          </p>
+
+          <ul class="mt-6 flex flex-col gap-4 xl:mt-[1.7rem] xl:ml-[3px] xl:gap-4">
+            {quote.trust.map((item) => (
+              <li class="flex items-center gap-3 font-sans text-sm font-bold text-balance text-neutral-light sm:gap-4 sm:text-base lg:gap-3 lg:text-sm xl:gap-[1.7rem] xl:text-[clamp(14.5px,1.2vw,18px)]">
+                <Icon name={item.icon} class="size-7 shrink-0 lg:size-6 xl:size-[2.2rem]" />
+                {item.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Cartão do formulário */}
+      <div class="relative rounded-[26px] bg-neutral-light px-5 py-7 shadow-[0_24px_50px_-22px_rgba(13,60,120,0.22),0_4px_24px_rgba(13,60,120,0.06)] sm:px-8 lg:px-7 lg:pt-[2.1rem] lg:pb-10 xl:px-9">
+        <slot name="shortcode">
+          <div class="flex min-h-[420px] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-primary-dark/25 p-8 text-center">
+            <p class="font-display text-lg font-bold text-ink">Shortcode — formulário de cotação</p>
+          </div>
+        </slot>
+
+        {/* Nota de LGPD */}
+        <p class="mt-5 font-sans text-[12.5px] leading-relaxed text-[#4b5569] xl:mt-[1.1rem] xl:text-[13.4px] xl:tracking-[-0.01em]">
+          {quote.lgpd}
+          {site.privacyUrl && (
+            <>
+              {' '}
+              <a
+                href={site.privacyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold whitespace-nowrap text-[#0a1f5c] underline-offset-2 hover:underline"
+              >
+                Política de privacidade.
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-shape,
+  .quote-art {
+    position: absolute;
+    inset: 0;
+  }
+
+  .quote-shape {
+    overflow: hidden;
+    border-radius: 26px;
+    background: linear-gradient(168deg, #014282 0%, #003166 42%, #002a57 74%, #003268 100%);
+  }
+
+  .quote-dots {
+    display: none;
+  }
+
+  .quote-glow {
+    display: none;
+  }
+
+  @media (width >= 64rem) {
+    /* Lado direito inclinado: a forma é um retângulo inclinado, e a arte dentro dela é desinclinada. */
+    /* A largura vai da borda da tela ao fim da coluna do texto, com o conteúdo limitado a 1360 px ou não. */
+    .quote-shape {
+      inset: 0.375rem auto 0.7rem -0.25rem;
+      width: max(50% - 9.03rem, 39.04% + 0.8rem);
+      border-radius: 4rem 2.9rem 2.9rem 0 / 6rem 2.9rem 2.9rem 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 0.9rem));
+      transform: skewX(-8.3deg);
+      transform-origin: 100% 0;
+    }
+
+    .quote-art {
+      transform: skewX(8.3deg);
+      transform-origin: 100% 0;
+    }
+
+    .quote-glow {
+      display: block;
+      position: absolute;
+      bottom: 0.3rem;
+      left: 16%;
+      width: 11%;
+      height: 1rem;
+      border-radius: 50%;
+      background: #8ec8fb;
+      opacity: 0.55;
+      filter: blur(9px);
+    }
+
+    .quote-dots {
+      display: block;
+      position: absolute;
+      background-image: radial-gradient(circle, currentColor 1.9px, transparent 2.5px);
+    }
+
+    .quote-dots--panel {
+      top: 0.4rem;
+      right: 2.35rem;
+      width: 7.7rem;
+      height: 5.45rem;
+      color: #1488f6;
+      background-size: 20.5px 21.7px;
+      background-position: right top;
+      mask-image: linear-gradient(to left, black 60%, rgb(0 0 0 / 0.35));
+      -webkit-mask-image: linear-gradient(to left, black 60%, rgb(0 0 0 / 0.35));
+    }
+
+    .quote-dots--left {
+      bottom: 2.1rem;
+      left: 1.75rem;
+      width: 7.2rem;
+      height: 2.6rem;
+      color: #5aa9f6;
+      background-size: 19.2px 20.8px;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .quote-dots--right {
+      right: 0.55rem;
+      bottom: 6.2rem;
+      width: 1.25rem;
+      height: 7rem;
+      color: #5aa9f6;
+      background-size: 20px 18.6px;
+    }
+  }
+
+  /* A segunda coluna de pontos só cabe na margem a partir daqui */
+  @media (width >= 94rem) {
+    .quote-dots--right {
+      width: 2.5rem;
+    }
+  }
+</style>

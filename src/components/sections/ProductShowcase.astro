@@ -1,0 +1,285 @@
+---
+/**
+ * Vitrine de produtos no visual que o responsável pediu por imagem em 22/12/2026 (docs/BRIEFING.md, "Vitrine").
+ * Substitui o componente da biblioteca B2; `npm run compose` com `--force` traz o original de volta.
+ *
+ * Uma grade só: o primeiro grupo tem cabeçalho próprio e cada grupo seguinte entra como cartão azul, antes dos
+ * seus produtos. No desktop o cartão azul ocupa duas colunas: com três secadores por refrigeração e quatro por
+ * adsorção, as três linhas da grade fecham sem buraco.
+ * Todo cartão abre a cotação com o produto já escolhido.
+ */
+import { Image } from 'astro:assets'
+import Section from '@components/Section.astro'
+import Icon from '@components/Icon.astro'
+import SectionHeader from '@components/SectionHeader.astro'
+import type { SectionProps } from '@lib/layout'
+import { showcase, type ShowcaseGroup, type ShowcaseItem } from '@data/sections/vitrine'
+
+type Props = SectionProps
+
+const { tone, rhythm } = Astro.props
+// Tipos largos de propósito: com o `as const` dos dados, as verificações abaixo virariam `never`.
+const { groups, items }: { groups: readonly ShowcaseGroup[]; items: readonly ShowcaseItem[] } =
+  showcase
+
+const groupIds = new Set(groups.map((group) => group.id))
+for (const item of items) {
+  // Item sem grupo válido não cai em lugar nenhum e sumiria da página em silêncio.
+  if (!groupIds.has(item.group))
+    throw new Error(
+      `vitrine: o item "${item.id}" aponta para o grupo "${item.group}", que não existe.`,
+    )
+  if (item.titleLines.join(' ') !== item.title)
+    throw new Error(`vitrine: as linhas do título de "${item.id}" não formam "${item.title}".`)
+}
+
+const shelves = groups.map((group) => ({
+  group,
+  items: items.filter((item) => item.group === group.id),
+}))
+const [first] = shelves
+if (!first) throw new Error('vitrine: precisa de pelo menos um grupo.')
+
+/** Malha de pontos ao lado do título: quantos pontos tem cada linha. */
+const dots = [8, 9, 11, 12, 11, 12, 11].flatMap((count, row) =>
+  Array.from({ length: count }, (_, col) => ({
+    x: 22.4 + col * 22.1,
+    y: 94.9 + row * 22.3,
+    r: 1 + Math.min(col, 7) * 0.15,
+    opacity: 0.25 + Math.min(col, 7) * 0.107,
+  })),
+)
+
+/** Linhas de fluxo: altura de saída, altura de chegada e força do traço. */
+const flows = [
+  { from: 177.6, to: 17.7, opacity: 0.55 },
+  { from: 184.4, to: 43, opacity: 0.6 },
+  { from: 192, to: 67.5, opacity: 0.7 },
+  { from: 199.2, to: 92.4, opacity: 0.8 },
+  { from: 205, to: 117.7, opacity: 1 },
+]
+---
+
+<Section
+  id="vitrine"
+  tone={tone}
+  rhythm={rhythm}
+  container={false}
+  class="seam-end z-[2] overflow-hidden"
+>
+  {/* Ar que sai da malha de pontos e segue em linhas até a borda da tela */}
+  <svg
+    class="pointer-events-none absolute top-[3.6rem] right-0 hidden w-[41vw] max-w-[50rem] xl:block"
+    viewBox="0 0 686 280"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="fluxo" gradientUnits="userSpaceOnUse" x1="205" x2="686">
+        <stop stop-color="#2f86ee" stop-opacity="0"></stop>
+        <stop offset="0.2" stop-color="#2f86ee" stop-opacity="0.45"></stop>
+        <stop offset="0.45" stop-color="#2f86ee" stop-opacity="0.8"></stop>
+        <stop offset="0.8" stop-color="#2f86ee" stop-opacity="0.4"></stop>
+        <stop offset="1" stop-color="#2f86ee" stop-opacity="0.08"></stop>
+      </linearGradient>
+    </defs>
+    {flows.map(({ from, to, opacity }, i) => (
+      <path
+        d={`M205 ${from}H${245 + i * 5}C${370 + i * 5} ${from} ${400 + i * 5} ${to} 553 ${to}H686`}
+        stroke="url(#fluxo)"
+        stroke-width="1.1"
+        opacity={opacity}
+      />
+    ))}
+    <path
+      d="M265 207H330C440 207 470 265.5 565 265.5H686"
+      stroke="url(#fluxo)"
+      opacity="0.4"
+    ></path>
+    {dots.map(({ x, y, r, opacity }) => (
+      <circle
+        cx={x.toFixed(1)}
+        cy={y.toFixed(1)}
+        r={r.toFixed(2)}
+        fill="#0b6fe0"
+        opacity={opacity.toFixed(2)}
+      />
+    ))}
+  </svg>
+
+  <div class="relative mx-auto max-w-top px-6 lg:px-10">
+    <div class="lg:pl-8">
+      <SectionHeader
+        eyebrow={showcase.eyebrow}
+        title={showcase.title}
+        text={showcase.text}
+        accent="blue"
+      />
+    </div>
+
+    <div
+      id={first.group.anchor}
+      class="relative mt-9 scroll-mt-8 pl-5 before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-[2px] before:bg-linear-to-b before:from-[#147ce4] before:to-[#02498f] sm:mt-11 lg:pl-8 lg:before:left-2 lg:before:w-2"
+    >
+      <h3 class="font-display text-[1.45rem] leading-tight font-extrabold tracking-[-0.02em] text-brand-ink sm:text-[1.7rem] xl:text-[clamp(1.8rem,2.2vw,2.2rem)]">
+        {first.group.label}
+      </h3>
+      <p class="mt-1 font-sans text-[15px] leading-relaxed text-ink/85 sm:text-base xl:text-[clamp(1rem,1.13vw,1.15rem)]">
+        {first.group.text}
+      </p>
+    </div>
+
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-8 lg:auto-rows-fr lg:grid-cols-3">
+      {shelves.map((shelf, i) => (
+        <>
+          {i > 0 && (
+            <li id={shelf.group.anchor} class="scroll-mt-8 sm:col-span-2">
+              <a
+                href="#cotacao"
+                data-cta={`vitrine-${shelf.group.id}`}
+                data-interesse={shelf.group.label}
+                class="group-card group relative flex h-full items-center justify-between gap-5 overflow-hidden rounded-2xl bg-brand-marine px-6 py-8 text-neutral-light transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_44px_-24px_rgba(0,56,118,0.75)] lg:px-7 xl:rounded-[20px] xl:px-11"
+              >
+                <svg
+                  class="absolute right-0 bottom-0 h-[31%] w-[37%]"
+                  viewBox="0 0 181 77"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="onda-grupo" x2="1" y2="1">
+                      <stop stop-color="#1573cd"></stop>
+                      <stop offset="1" stop-color="#0555b6"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 77C62 62 112 14 181 0V77Z" fill="url(#onda-grupo)"></path>
+                </svg>
+                <div class="relative min-w-0">
+                  <h3 class="font-display text-[1.6rem] leading-[1.15] font-extrabold tracking-[-0.02em] xl:text-[clamp(1.75rem,2.35vw,2.3rem)]">
+                    {shelf.group.label}
+                  </h3>
+                  <p class="mt-2.5 font-sans text-[15px] leading-relaxed text-balance text-neutral-light/90 xl:text-[clamp(1rem,1.25vw,1.2rem)] xl:leading-normal">
+                    {shelf.group.text}
+                  </p>
+                </div>
+                <span class="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[#1472cd] transition-[background-color,transform] duration-300 group-hover:translate-x-1 group-hover:bg-[#2a88e4] xl:size-14">
+                  <Icon name="arrow-right" class="size-6 xl:size-7" />
+                </span>
+              </a>
+            </li>
+          )}
+
+          {shelf.items.map((item, k) => (
+            <li
+              class:list={[k === shelf.items.length - 1 && k % 2 === 0 && 'sm:max-lg:col-span-2']}
+            >
+              <a
+                href="#cotacao"
+                data-cta={`vitrine-${item.id}`}
+                data-interesse={item.title}
+                class="showcase-card group relative flex h-full overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_44px_-26px_rgba(2,38,89,0.5)] lg:min-h-[12.5rem] xl:min-h-[min(14.5vw,15.25rem)] xl:rounded-[20px]"
+              >
+                <div class="showcase-card__stage relative w-[38%] shrink-0 xl:w-[45.5%]">
+                  <Image
+                    src={item.photo.src}
+                    alt={item.photo.alt}
+                    format="webp"
+                    height={460}
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute bottom-[9%] left-[9%] z-[1] h-[80%] w-[84%] object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                <div class="min-w-0 flex-1 py-5 pr-4 lg:py-7 xl:py-8 xl:pr-5">
+                  <p class="font-display text-[17px] leading-tight font-extrabold tracking-[-0.02em] text-brand-ink lg:text-base xl:text-[clamp(1.15rem,1.55vw,1.5rem)] xl:leading-[1.2]">
+                    {item.titleLines.map((line, n) => (
+                      <>
+                        {n > 0 && ' '}
+                        {n > 0 && <br />}
+                        <span class="whitespace-nowrap">{line}</span>
+                      </>
+                    ))}
+                  </p>
+                  <p class="showcase-card__text mt-1.5 font-sans text-[14px] leading-normal text-balance text-ink/85 lg:text-[13px] xl:mt-2.5 xl:text-[clamp(0.875rem,1.06vw,1.05rem)] xl:leading-[1.55]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <span class="absolute right-2.5 bottom-2.5 flex size-8 items-center justify-center rounded-full bg-[#dbe8f4] text-brand-ink transition-colors duration-300 group-hover:bg-brand-azure group-hover:text-neutral-light lg:bottom-3.5 xl:right-4 xl:bottom-4 xl:size-10">
+                  <Icon name="arrow-right" class="size-4 xl:size-5" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .showcase-card {
+    background: linear-gradient(100deg, #e6eef6 0%, #eff4f9 46%, #f3f7fb 100%);
+  }
+
+  /* Faixas diagonais atrás do produto */
+  .showcase-card__stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom right, #dfe8f2 23.4%, transparent 23.6%),
+      linear-gradient(to bottom right, #e7eef6 47.4%, transparent 47.6%);
+  }
+
+  /* Sombra no piso */
+  .showcase-card__stage::after {
+    content: '';
+    position: absolute;
+    right: 2%;
+    bottom: 4%;
+    left: 4%;
+    height: 12%;
+    background: radial-gradient(closest-side, rgb(2 38 89 / 0.15), transparent);
+  }
+
+  /* Reserva o canto da seta no fim da última linha: se não couber, o texto ganha uma linha e o cartão cresce. */
+  .showcase-card__text::after {
+    content: '';
+    display: inline-block;
+    width: 2.25rem;
+  }
+
+  .group-card::before {
+    content: '';
+    position: absolute;
+    top: 0.6rem;
+    right: 0;
+    width: min(11rem, 42%);
+    height: 7rem;
+    background: radial-gradient(circle, #3b9bfa 1.4px, transparent 1.9px) right top / 19px 20px;
+    mask-image: radial-gradient(ellipse at top right, black 40%, transparent 92%);
+    -webkit-mask-image: radial-gradient(ellipse at top right, black 40%, transparent 92%);
+  }
+
+  @media (width >= 80rem) {
+    .showcase-card__text::after {
+      width: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-card,
+    .showcase-card *,
+    .group-card,
+    .group-card * {
+      transition: none !important;
+    }
+
+    .showcase-card:hover,
+    .group-card:hover {
+      transform: none;
+    }
+  }
+</style>

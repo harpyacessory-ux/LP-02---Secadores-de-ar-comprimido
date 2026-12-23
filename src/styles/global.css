@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Tokens do padrão B2 (PROMPT-PADRAO-LP, item 2).
+   Só altere os valores se a entrevista (entrada 21) trouxer cores/fonte do cliente.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-primary-dark: #002147;
+  --color-primary-dark-800: #003669;
+  --color-primary-dark-900: #001830;
+  --color-accent-orange: #ff6b00;
+  --color-accent-orange-dark: #e55f00;
+  --color-neutral-light: #ffffff;
+  --color-neutral-gray-100: #f5f7fa;
+  --color-neutral-gray-200: #a0a0a0;
+  --color-ink: #1b2733;
+  --color-ink-soft: #44546a;
+
+  /* Azuis do topo claro (cabeçalho, hero, provas e necessidades), medidos na imagem de referência. */
+  --color-brand-blue: #0148ca;
+  --color-brand-blue-dark: #0139a3;
+  --color-brand-blue-bright: #0154ef;
+  --color-brand-navy: #022659;
+  --color-brand-line: #dbe5f3;
+
+  /* Azuis da vitrine, da tabela, das aplicações e dos diferenciais, medidos nas imagens de referência delas. */
+  --color-brand-ink: #061836;
+  --color-brand-azure: #0a6bc7;
+  --color-brand-marine: #003876;
+  --color-brand-royal: #063cae;
+  --color-brand-electric: #0445e2;
+  --color-brand-cobalt: #0258c4;
+
+  --container-page: 1320px;
+  /* O topo claro é mais largo que as seções, como na imagem de referência. */
+  --container-top: 1440px;
+
+  /* Raio das emendas em curva entre as seções: 88 px em uma tela de 1900 px, como na imagem de referência. */
+  --spacing-seam: clamp(2.25rem, 4.6vw, 5.5rem);
+  --radius-seam: var(--spacing-seam);
+
+  /* Uma única família para títulos e corpo; o peso e o tracking fazem a hierarquia. */
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Header fixo + placa da logo: a âncora para abaixo deles. */
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-neutral-light font-sans text-ink antialiased;
+  }
+
+  .font-display {
+    letter-spacing: -0.015em;
+  }
+
+  /* Sem palavra sozinha na última linha. */
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-accent-orange text-neutral-light;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Fundo navy com brilho radial: hero, painéis, bloco de diferenciais e footer. */
+@utility navy-premium {
+  background-color: var(--color-primary-dark);
+  background-image:
+    radial-gradient(1200px 520px at 16% -10%, rgb(255 255 255 / 0.08) 0%, transparent 55%),
+    linear-gradient(
+      165deg,
+      var(--color-primary-dark-800) 0%,
+      var(--color-primary-dark) 50%,
+      var(--color-primary-dark-900) 100%
+    );
+}
+
+/*
+ * Emenda em curva entre duas seções. A de cima (`seam-end`) termina com os cantos de baixo arredondados; a de
+ * baixo (`seam-start`) sobe por trás dela, para o fundo aparecer nos cantos, e recebe a sombra da curva.
+ * A de cima precisa de `z-index` maior. Quem tem respiro próprio no topo soma `--spacing-seam` a ele.
+ */
+@utility seam-end {
+  position: relative;
+  border-bottom-right-radius: var(--radius-seam);
+  border-bottom-left-radius: var(--radius-seam);
+}
+
+@utility seam-start {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--spacing-seam) * -1);
+  padding-top: var(--spacing-seam);
+  scroll-margin-top: calc(var(--spacing-seam) * -1);
+
+  /* A mesma curva da seção de cima, escondida atrás dela: só a sombra aparece. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: var(--spacing-seam);
+    border-radius: 0 0 var(--radius-seam) var(--radius-seam);
+    box-shadow: 0 0.5rem 2.25rem -0.25rem rgb(2 56 118 / 0.14);
+    pointer-events: none;
+  }
+}
+
+/* Malha de blueprint esmaecida nas bordas, usada sobre navy. */
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at 20% 0%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 20% 0%, black 0%, transparent 78%);
+}
+
+/* Cantos técnicos laranja (18px) em painéis navy. */
+@utility tech-corners {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--color-accent-orange);
+    border-style: solid;
+    border-width: 0;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 14px;
+    left: 14px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+
+  &::after {
+    right: 14px;
+    bottom: 14px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+  }
+}
+
+/* Badge de vidro com brilho interno laranja. */
+@utility glass-badge {
+  background-image: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 0.16) 0%,
+    rgb(255 255 255 / 0.04) 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -10px 14px -10px rgb(255 107 0 / 0.45),
+    0 12px 22px -14px rgb(0 0 0 / 0.85);
+}
+
+/* Trilho horizontal sem barra de rolagem aparente (listas no mobile). */
+@utility scroll-track {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

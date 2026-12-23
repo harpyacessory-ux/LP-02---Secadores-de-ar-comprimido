@@ -1,0 +1,42 @@
+---
+/**
+ * Rodapé em uma linha: copyright · endereço · crédito da B2. Cor e tamanho de texto são os da imagem que o
+ * responsável enviou (docs/BRIEFING.md, "Cotação e rodapé").
+ * Sem menu, redes, telefone, e-mail, logo ou formulário.
+ */
+import Icon from './Icon.astro'
+import { site } from '../data/site'
+import { footer } from '../data/content'
+
+const year = new Date().getFullYear()
+/* Espaço fixo antes do hífen: no celular o endereço quebra depois dele, e não com ele abrindo a linha. */
+const address = site.address.replaceAll(' - ', '\u00a0- ')
+---
+
+<footer class="seam-start bg-primary-dark">
+  <div class="mx-auto flex max-w-top flex-col items-center gap-3 px-6 py-7 text-center font-sans text-[13px] text-neutral-light/90 lg:px-10 xl:flex-row xl:justify-between xl:gap-8 xl:py-[1.55rem] xl:text-left xl:text-[clamp(13px,0.93vw,14px)]">
+    <p class="xl:shrink-0">
+      © {year} {site.brand}. Todos os direitos reservados.
+    </p>
+
+    <address class="text-balance not-italic xl:whitespace-nowrap">
+      <Icon
+        name="map-pin"
+        class="-mt-0.5 mr-1.5 inline-block size-5 text-[#f8892a] xl:size-[1.4rem]"
+      />
+      {address}
+    </address>
+
+    <p class="xl:shrink-0">
+      Desenvolvido por{' '}
+      <a
+        href={footer.credit.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-bold text-neutral-light underline-offset-4 hover:underline"
+      >
+        {footer.credit.label}
+      </a>
+    </p>
+  </div>
+</footer>

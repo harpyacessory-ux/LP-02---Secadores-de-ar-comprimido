@@ -1,0 +1,336 @@
+---
+/**
+ * Topo claro, pedido pelo responsável em 22/12/2026 a partir de uma imagem de referência (docs/BRIEFING.md,
+ * "Topo da página"). Substitui o hero navy de três colunas da estrutura fixa do padrão.
+ *
+ * Três faixas: hero (texto e foto em curva), provas e necessidades. A foto tem duas camadas: o ambiente, que a
+ * proporção da tela pode cortar, e os produtos, que aparecem sempre inteiros.
+ * O chat (shortcode) fica abaixo das necessidades e só existe na build do WordPress.
+ */
+import { Picture } from 'astro:assets'
+import Icon from './Icon.astro'
+import { hero, cta } from '../data/content'
+
+const chat = (await Astro.slots.render('shortcode'))?.trim()
+
+/** Curva da foto em coordenadas de 0 a 1: acompanha qualquer largura e altura. */
+const curva = 'M.2 0C.1 .16 0 .35 0 .555C0 .73 .075 .9 .2 1L.576 1C.8 .89 .955 .69 1 .3L1 0Z'
+/** Só os dois lados curvos: o topo e a base da foto encostam nas faixas vizinhas. */
+const contorno = 'M.2 0C.1 .16 0 .35 0 .555C0 .73 .075 .9 .2 1M.576 1C.8 .89 .955 .69 1 .3'
+const curvaMobile = 'M0 .17C.2 .04 .5 0 1 .03L1 1L0 1Z'
+---
+
+<section class="hero seam-end z-[2] overflow-hidden" data-hero>
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <clipPath id="hero-curva" clipPathUnits="objectBoundingBox">
+      <path d={curva}></path>
+    </clipPath>
+    <clipPath id="hero-curva-mobile" clipPathUnits="objectBoundingBox">
+      <path d={curvaMobile}></path>
+    </clipPath>
+  </svg>
+
+  {/* Ondas claras do fundo */}
+  <svg
+    class="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+    viewBox="0 0 1672 540"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="onda-1" x1="0" y1="1" x2="0.9" y2="0">
+        <stop offset="0.25" stop-color="#cfe2f9" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#cfe2f9" stop-opacity="0.85"></stop>
+      </linearGradient>
+      <linearGradient id="onda-2">
+        <stop stop-color="#cfe2f9" stop-opacity="0.75"></stop>
+        <stop offset="1" stop-color="#cfe2f9" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+    <circle cx="800" cy="300" r="290" fill="url(#onda-1)"></circle>
+    <path
+      d="M0 252C50 255 105 290 150 350C200 420 270 490 380 540L150 540C90 510 40 465 0 428Z"
+      fill="url(#onda-2)"
+    ></path>
+    <path
+      d="M1240 540C1420 480 1560 400 1672 270L1672 540Z"
+      fill="#dbe9fb"
+      fill-opacity="0.7"
+    ></path>
+  </svg>
+
+  <div class="relative z-[2] mx-auto max-w-top px-6 lg:flex lg:min-h-[500px] lg:items-center lg:px-10 xl:min-h-[530px]">
+    <div class="pt-9 lg:max-w-[27rem] lg:py-10 xl:max-w-[42rem]">
+      <p class="flex items-center gap-4 font-sans text-[12px] font-semibold tracking-[0.1em] text-brand-navy uppercase sm:text-[15px] xl:text-[clamp(15px,1.14vw,19px)]">
+        <span aria-hidden="true" class="h-6 w-1 shrink-0 bg-brand-blue-bright"></span>
+        {hero.eyebrow}
+      </p>
+
+      <h1 class="mt-5 font-display text-[2.05rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-brand-navy sm:text-[2.9rem] lg:mt-6 lg:text-[2.15rem] xl:text-[clamp(2.75rem,3.05vw,3.15rem)]">
+        {hero.titleLines.map((line, i) => {
+          const [antes, depois] = line.split(hero.titleHighlight)
+          return (
+            <>
+              {i > 0 && ' '}
+              {i > 0 && <br class="hidden sm:block" />}
+              {depois === undefined ? (
+                line
+              ) : (
+                <>
+                  {antes}
+                  <span class="whitespace-nowrap text-brand-blue-bright">
+                    {hero.titleHighlight}
+                  </span>
+                  {depois}
+                </>
+              )}
+            </>
+          )
+        })}
+      </h1>
+
+      <p class="mt-4 max-w-[33rem] font-sans text-base leading-relaxed text-balance text-ink/85 sm:text-lg lg:mt-5 lg:text-base xl:text-[clamp(1.2rem,1.42vw,1.45rem)]">
+        {hero.text}
+      </p>
+
+      <div class="mt-6 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center lg:mt-7 lg:gap-x-4 xl:gap-x-5 2xl:gap-x-7">
+        <a
+          href="#cotacao"
+          data-cta="hero-primary"
+          class="inline-flex items-center justify-center gap-3.5 rounded-lg bg-brand-blue px-8 py-4 font-sans text-[17px] font-bold text-neutral-light shadow-[0_14px_28px_-16px_rgba(1,72,202,0.9)] transition-colors duration-200 hover:bg-brand-blue-dark lg:px-5 lg:py-3.5 lg:text-base xl:px-7 xl:py-4 xl:text-lg 2xl:px-9"
+        >
+          {cta.primary}
+          <Icon name="arrow-right" class="size-5 shrink-0" />
+        </a>
+        <span
+          aria-hidden="true"
+          class="hidden h-10 w-px bg-brand-blue/60 sm:block lg:hidden xl:block"
+        ></span>
+        <a
+          href="#cotacao"
+          data-cta="hero-secondary"
+          class="self-center py-1 font-sans text-[15px] font-semibold whitespace-nowrap text-brand-blue underline decoration-1 underline-offset-[7px] transition-colors duration-200 hover:text-brand-blue-dark hover:decoration-2 lg:text-sm xl:text-base"
+        >
+          {cta.secondary}
+        </a>
+      </div>
+
+      <p class="mt-6 flex items-center justify-center gap-3 font-sans text-[15px] font-medium text-brand-navy/85 sm:justify-start xl:text-base">
+        <Icon name={hero.audience.icon} class="size-7 shrink-0 text-brand-blue xl:size-8" />
+        {hero.audience.label}
+      </p>
+    </div>
+  </div>
+
+  {/* Foto em curva: no celular vem depois do texto; no desktop sangra até a borda direita */}
+  <div class="hero-photo relative mt-6 h-[clamp(270px,76vw,430px)] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto">
+    <span aria-hidden="true" class="hero-dots hero-dots--top"></span>
+    <span aria-hidden="true" class="hero-dots hero-dots--bottom"></span>
+
+    <div class="hero-shape absolute inset-0">
+      <Picture
+        src={hero.banner.src}
+        alt={hero.banner.alt}
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="h-full w-full object-cover"
+        pictureAttributes={{ class: 'block h-full w-full' }}
+      />
+      <Picture
+        src={hero.products.src}
+        alt={hero.products.alt}
+        widths={[430, 640, 860]}
+        sizes="(min-width: 1024px) 430px, 340px"
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        loading="eager"
+        decoding="async"
+        class="absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 lg:bottom-[4%] lg:left-[min(43%,23.5rem)] lg:h-[88%] xl:bottom-0 xl:h-full"
+        pictureAttributes={{ class: 'contents' }}
+      />
+    </div>
+
+    <svg
+      class="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+      viewBox="0 0 1 1"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d={contorno}
+        fill="none"
+        stroke="#fff"
+        stroke-width="4"
+        vector-effect="non-scaling-stroke"
+      ></path>
+    </svg>
+  </div>
+
+  {/* Selo sobre o canto claro da foto */}
+  <div class="pointer-events-none absolute inset-x-0 top-9 z-[2] hidden xl:block">
+    <p class="mx-auto flex max-w-top items-center justify-end gap-2.5 px-10 font-display text-[clamp(1.4rem,1.6vw,1.7rem)] font-bold text-brand-navy italic">
+      <span
+        aria-hidden="true"
+        class="h-8 w-[3px] -skew-x-12 rounded-full bg-brand-blue-bright"
+      ></span>
+      <span>
+        {hero.tag[0]} <strong class="font-extrabold">{hero.tag[1]}</strong>
+      </span>
+    </p>
+  </div>
+</section>
+
+{/* Provas */}
+<div class="seam-start seam-end z-[1] bg-gradient-to-r from-[#e9f1fa] to-[#e2ebf7]">
+  <ul class="mx-auto grid max-w-top px-6 md:grid-cols-3 lg:px-10">
+    {hero.points.map((point) => (
+      <li class="hero-point relative flex items-center gap-5 py-3.5 md:justify-center md:gap-3 md:py-5 lg:gap-4 xl:gap-6">
+        <Icon
+          name={point.icon}
+          class="size-9 shrink-0 text-brand-blue md:size-8 lg:size-9 xl:size-11"
+        />
+        <span class="font-sans text-[15px] leading-snug font-medium text-brand-navy lg:text-base xl:text-[clamp(1.125rem,1.3vw,1.3rem)]">
+          <span class="block whitespace-nowrap">{point.line1}</span>
+          <span class="block whitespace-nowrap">{point.line2}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+{/* Necessidades: cada cartão abre a cotação com o produto já escolhido */}
+<section class="seam-start bg-neutral-light" aria-labelledby="necessidades-titulo">
+  <div class="mx-auto max-w-top px-6 pt-9 pb-2 lg:px-10">
+    <div class="flex items-center gap-8">
+      <h2
+        id="necessidades-titulo"
+        class="font-display text-[1.6rem] leading-tight font-extrabold tracking-[-0.025em] text-brand-navy sm:text-3xl lg:text-[2.1rem] xl:text-[clamp(2.1rem,2.47vw,2.6rem)]"
+      >
+        {hero.needs.title}
+      </h2>
+      <span aria-hidden="true" class="hidden flex-1 items-center md:flex">
+        <span class="needs-line h-px flex-1"></span>
+        <span class="needs-dots h-[3.25rem] w-[11rem] lg:w-[15rem]"></span>
+      </span>
+    </div>
+
+    <ul class="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+      {hero.needs.items.map((need) => (
+        <li class="last:sm:col-span-2 lg:last:col-span-1">
+          <a
+            href="#cotacao"
+            data-cta={`hero-necessidade-${need.id}`}
+            data-interesse={need.interesse}
+            class="flex h-full items-center gap-4 rounded-xl border border-transparent bg-[#edf4fc] px-5 py-3.5 transition-colors duration-200 hover:border-brand-blue/40 hover:bg-[#e2edfb] lg:gap-2.5 lg:px-3 lg:py-4 xl:gap-3 xl:px-4 2xl:gap-4 2xl:px-5"
+          >
+            <Icon name={need.icon} class="size-8 shrink-0 text-brand-blue lg:size-7 xl:size-9" />
+            <span class="font-sans text-[15px] leading-snug font-semibold text-brand-navy lg:text-[13px] xl:text-[clamp(1rem,1.2vw,1.15rem)]">
+              <span class="whitespace-nowrap lg:block">{need.line1}</span>{' '}
+              {need.line2 && <span class="whitespace-nowrap lg:block">{need.line2}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {chat && <div class="mx-auto mt-8 max-w-xl" set:html={chat} />}
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(105deg, #e7eef9 0%, #f6f9fe 34%, #f3f8fe 70%, #e9f2fc 100%);
+  }
+
+  .hero-shape {
+    clip-path: url('#hero-curva-mobile');
+  }
+
+  /* Meio-tom azul atrás da foto: só aparece fora da curva */
+  .hero-dots {
+    position: absolute;
+    width: 17rem;
+    height: 13rem;
+    background-image:
+      radial-gradient(circle, rgb(1 84 239 / 0.75) 1.7px, transparent 2.2px),
+      radial-gradient(circle, rgb(1 84 239 / 0.55) 1.1px, transparent 1.6px);
+    background-size: 21px 21px;
+    background-position:
+      0 0,
+      10.5px 10.5px;
+    mask-image: radial-gradient(closest-side, black 25%, transparent 100%);
+    -webkit-mask-image: radial-gradient(closest-side, black 25%, transparent 100%);
+    transform: rotate(14deg);
+  }
+
+  .hero-dots--top {
+    top: -1.75rem;
+    left: -3rem;
+  }
+
+  .hero-dots--bottom {
+    display: none;
+  }
+
+  .needs-line {
+    margin-right: -2.5rem;
+    background: linear-gradient(to right, rgb(1 72 202 / 0.85) 60%, rgb(1 72 202 / 0));
+  }
+
+  .needs-dots {
+    background: radial-gradient(circle, rgb(1 84 239 / 0.85) 1.5px, transparent 2px) right top /
+      16px 13px;
+    mask-image: linear-gradient(to right, transparent, black 80%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 80%);
+  }
+
+  @media (width < 48rem) {
+    .hero-point + .hero-point {
+      border-top: 1px solid rgb(1 72 202 / 0.14);
+    }
+  }
+
+  @media (width >= 48rem) {
+    .hero-point + .hero-point::before {
+      content: '';
+      position: absolute;
+      inset-block: 1.25rem;
+      left: 0;
+      width: 1px;
+      background: rgb(1 72 202 / 0.4);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .hero-photo {
+      left: calc(50% - 1.25rem);
+    }
+
+    .hero-shape {
+      clip-path: url('#hero-curva');
+    }
+
+    .hero-dots--top {
+      top: -2.5rem;
+      left: -3%;
+    }
+
+    .hero-dots--bottom {
+      display: block;
+      right: 0;
+      bottom: -2.5rem;
+      width: 24rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .hero-photo {
+      left: calc(50% - 5rem);
+    }
+  }
+</style>

@@ -1,0 +1,188 @@
+---
+/**
+ * Perguntas frequentes no visual que o responsável pediu por imagem (docs/BRIEFING.md, "Aplicações e perguntas").
+ * Substitui o componente da biblioteca B2.
+ *
+ * Acordeão em `<details>`/`<summary>` nativos: abre, fecha e navega por teclado sem JavaScript. Emite também
+ * JSON-LD `FAQPage` com as mesmas perguntas.
+ *
+ * `tone` e `rhythm`, que a página passa pela composição, não são lidos aqui: o fundo e o respiro são os da
+ * imagem. Os diferenciais vêm logo abaixo, em fundo claro: as ondas da base se dissolvem nele.
+ */
+import SectionHeader from '@components/SectionHeader.astro'
+import Icon from '@components/Icon.astro'
+import Button from '@components/Button.astro'
+import { cta } from '@data/content'
+import { faq } from '@data/sections/perguntas'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+}
+
+/**
+ * Retícula do canto direito: uma faixa de pontos em diagonal, maiores no meio. Cada tamanho vira um traço só,
+ * com um ponto por coordenada.
+ */
+const halftone = [5.2, 4.2, 3, 1.8].map((size) => ({ size, d: '' }))
+for (let i = 0; i < 20; i++)
+  for (let j = -4; j <= 4; j++) {
+    const edge = Math.hypot(Math.abs(j) / 4.4, (i - 11) / 13)
+    const x = 8 + i * 15.6 + j * 2.4
+    const y = 192 - i * 9.6 + j * 14.4
+    if (edge > 0.99 || x > 312 || y < 3 || y > 168) continue
+    halftone[Math.min(3, Math.floor(edge * 4))]!.d += `M${x.toFixed(1)} ${y.toFixed(1)}h.01`
+  }
+---
+
+<section
+  id="perguntas"
+  class="seam-end z-[2] overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#fcfdfe_45%,#f3f8fe_100%)] pb-9 lg:pb-10"
+>
+  <div class="relative mx-auto w-[calc(100%-1.5rem)] max-w-top rounded-[26px] bg-[#eaf2fe] px-5 py-9 sm:px-10 lg:w-[calc(100%-2rem)] lg:rounded-[30px] lg:px-[clamp(2.25rem,5.6vw,5.75rem)] lg:pt-10 lg:pb-13">
+    <div class="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] lg:gap-[clamp(2rem,3.6vw,3.5rem)]">
+      <div class="lg:border-r lg:border-[#c7d5eb] lg:pr-6">
+        <SectionHeader
+          eyebrow={faq.eyebrow}
+          title={faq.title}
+          highlight={faq.titleHighlight}
+          text={faq.text}
+          width="xl"
+          accent="dots"
+          rule
+        />
+
+        <Button
+          cta="perguntas-cta"
+          variant="electric"
+          class="mt-5 w-full sm:w-auto sm:py-3 xl:mt-4 xl:gap-3 xl:px-8 xl:py-2.5 xl:text-[clamp(1rem,1.18vw,1.15rem)]"
+        >
+          {cta.primary}
+        </Button>
+      </div>
+
+      <ul class="flex flex-col gap-3 lg:justify-between">
+        {faq.items.map((item) => (
+          <li>
+            <details
+              name="faq"
+              class="faq-item rounded-[14px] border border-[#c9d5e8] bg-neutral-light transition-[border-color,box-shadow] duration-300 ease-out hover:border-brand-electric/45"
+            >
+              <summary
+                id={`faq-${item.id}`}
+                class="faq-summary flex min-h-[3.375rem] cursor-pointer items-center justify-between gap-4 py-2 pr-4 pl-5 font-display text-[15px] leading-snug font-extrabold text-brand-ink sm:pr-5 sm:pl-6 sm:text-base xl:text-[clamp(1rem,1.18vw,1.15rem)]"
+              >
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="faq-chevron flex size-[2.1rem] shrink-0 items-center justify-center rounded-full bg-[#ecf3fd] text-brand-electric transition-[background-color,color,transform] duration-300"
+                >
+                  <Icon name="chevron-down" class="size-5 stroke-[2.4]" />
+                </span>
+              </summary>
+
+              <p class="px-5 pt-1 pb-5 font-sans text-[15px] leading-relaxed text-ink/85 sm:px-6">
+                {item.answer}
+              </p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 hidden lg:block" aria-hidden="true">
+    <svg
+      class="absolute bottom-0 left-0 w-[41rem] [mask-image:linear-gradient(to_bottom,black_30%,transparent)]"
+      viewBox="0 0 656 87"
+    >
+      <path
+        d="M0 1C50 22 110 55 160 72C190 82 225 87 262 87H0Z"
+        fill="url(#perguntas-onda-1)"
+      ></path>
+      <path
+        d="M250 87C310 72 390 51 475 50C545 50 605 68 655 87Z"
+        fill="url(#perguntas-onda-2)"
+      ></path>
+      <defs>
+        <linearGradient id="perguntas-onda-1">
+          <stop stop-color="#a9cdfb" stop-opacity="0.95"></stop>
+          <stop offset="1" stop-color="#d8e8fd" stop-opacity="0.5"></stop>
+        </linearGradient>
+        <linearGradient id="perguntas-onda-2">
+          <stop stop-color="#b4d3fb" stop-opacity="0.95"></stop>
+          <stop offset="1" stop-color="#e6f0fe" stop-opacity="0.4"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg
+      class="absolute right-0 bottom-0 w-[19.5rem]"
+      viewBox="0 0 312 170"
+      fill="none"
+      stroke="#7db1f6"
+      stroke-linecap="round"
+    >
+      {halftone.map(({ size, d }) => (
+        <path d={d} stroke-width={size} />
+      ))}
+    </svg>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline></script>
+<style>
+  /* Remove o triângulo nativo em todos os motores. */
+  .faq-summary {
+    list-style: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--color-brand-electric) 45%, transparent);
+    box-shadow: 0 24px 44px -30px rgb(2 38 89 / 0.5);
+  }
+
+  .faq-item[open] .faq-chevron {
+    background-color: var(--color-brand-electric);
+    color: var(--color-neutral-light);
+    transform: rotate(180deg);
+  }
+
+  .faq-item[open] > p {
+    animation: faq-in 260ms ease-out both;
+  }
+
+  @keyframes faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item,
+    .faq-chevron {
+      transition: none;
+    }
+
+    .faq-item[open] > p {
+      animation: none;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: none;
+    }
+  }
+</style>

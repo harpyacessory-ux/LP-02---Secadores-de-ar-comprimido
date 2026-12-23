@@ -1,0 +1,66 @@
+---
+/**
+ * Painel navy com os dados que o visitante deve enviar, no visual que o responsável pediu por imagem
+ * (docs/BRIEFING.md, "Tabela e dados para a cotação"). Substitui o componente da biblioteca B2.
+ *
+ * Fica ao lado da tabela no desktop e abaixo dela no celular; a posição e o respiro vêm de
+ * `SpecSupportStage.astro`, não de `tone` e `rhythm`. É o bloco navy da primeira metade da página (`carriesNavy`).
+ */
+import Icon from '@components/Icon.astro'
+import Button from '@components/Button.astro'
+import Eyebrow from '@components/Eyebrow.astro'
+import { cta } from '@data/content'
+import { supportPanel } from '@data/sections/identificar'
+---
+
+<section
+  id="identificar"
+  class="support-panel relative flex flex-col rounded-2xl px-6 py-7 text-neutral-light shadow-[0_26px_48px_-30px_rgba(1,32,77,0.8)] sm:px-8 lg:px-6 xl:rounded-[20px] xl:px-[clamp(1.5rem,2.1vw,2.05rem)]"
+>
+  <Eyebrow tone="light" accent="blue">
+    {supportPanel.eyebrow}
+  </Eyebrow>
+  <h2 class="mt-3 font-display text-[1.6rem] leading-[1.15] font-extrabold tracking-[-0.02em] sm:text-3xl lg:text-[1.6rem] xl:text-[clamp(1.75rem,2.2vw,2.15rem)]">
+    {supportPanel.title}
+  </h2>
+  <p class="mt-2.5 font-sans text-[15px] leading-normal text-pretty text-neutral-light/90 lg:text-sm xl:text-[clamp(13.6px,1.04vw,15.2px)]">
+    {supportPanel.text}
+  </p>
+
+  <ul class="mt-5 grid flex-1 gap-2 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1 lg:gap-y-1.5">
+    {supportPanel.items.map((item) => (
+      <li class="flex items-stretch gap-3.5">
+        <span class="flex min-h-10.5 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[#264e7d] xl:w-[3.25rem]">
+          <Icon name={item.icon} class="size-7 xl:size-[1.9rem]" />
+        </span>
+        <span class="flex min-w-0 flex-1 items-center border-b border-[#3e5f90] py-1 font-sans text-sm leading-snug text-pretty lg:text-[13.5px] xl:text-[clamp(13px,1.02vw,15px)]">
+          <span>
+            <strong class="font-bold">{item.label}</strong> — {item.hint}
+          </span>
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <Button
+    cta="identificar-cta"
+    variant="white"
+    class="mt-5 w-full max-sm:px-3 max-[350px]:gap-1.5 max-[350px]:px-2 max-[350px]:text-[13px] lg:px-3 xl:gap-3.5 xl:py-3.5 xl:text-[clamp(1.1rem,1.3vw,1.3rem)]"
+  >
+    {cta.secondary}
+  </Button>
+
+  <p class="mt-5 flex items-center gap-3 font-sans text-[13px] leading-snug text-neutral-light/90 lg:text-[12.5px] xl:text-[clamp(12.5px,0.97vw,14.5px)]">
+    <Icon name="headset" class="size-7 shrink-0" />
+    <span aria-hidden="true" class="h-6 w-px shrink-0 bg-[#5f7fae]"></span>
+    {supportPanel.microcopy}
+  </p>
+</section>
+
+<style>
+  .support-panel {
+    background:
+      radial-gradient(110% 55% at 100% 0%, #04429a 0%, transparent 72%),
+      linear-gradient(180deg, #02316c 0%, #01234f 46%, #01204c 100%);
+  }
+</style>

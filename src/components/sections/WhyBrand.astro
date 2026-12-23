@@ -1,0 +1,288 @@
+---
+/**
+ * Diferenciais no visual que o responsável pediu por imagem (docs/BRIEFING.md, "Diferenciais").
+ * Substitui o componente da biblioteca B2.
+ *
+ * Duas faixas claras: texto com foto em curva, e os cinco diferenciais separados por linhas. A foto tem duas
+ * camadas, como a do topo: o ambiente, que a proporção da tela pode cortar, e os produtos, sempre inteiros.
+ *
+ * `tone` e `rhythm`, que a página passa pela composição, não são lidos aqui: fundo e respiro são os da imagem.
+ */
+import { Picture } from 'astro:assets'
+import Icon from '@components/Icon.astro'
+import Button from '@components/Button.astro'
+import { cta } from '@data/content'
+import { why } from '@data/sections/diferenciais'
+
+/** Curvas em coordenadas de 0 a 1 da caixa da foto: acompanham qualquer largura e altura. */
+const curva = 'M.304 0C.228 .035 0 .233 0 .539C0 .681 .131 1 .449 1C.647 1 .82 .902 1 .76'
+const curvaMobile = 'M0 .21C.2 .07 .5 .03 1 .07'
+
+/**
+ * No desktop a foto começa por trás das perguntas, que terminam em curva: a parte de cima só aparece no canto
+ * direito. As curvas descem esse tanto para continuarem no mesmo lugar da parte visível.
+ */
+const subida = 0.11
+const desce = (d: string) =>
+  d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x: string, y: string) => {
+    return `${x} ${(subida + (1 - subida) * Number(y)).toFixed(4)}`
+  })
+const curvaDesktop = desce(curva).replace('M', 'M.6 0L')
+
+/** Feixe de linhas do rodapé: da primeira à última, cada ponto anda um pouco entre estas duas. */
+const primeira = [
+  0, 559, 100, 598, 215, 645, 318, 645, 390, 645, 459, 605, 534, 555, 609, 505, 675, 474, 750, 474,
+  770, 474, 785, 476, 800, 479,
+]
+const ultima = [
+  0, 591, 75, 623, 150, 651, 227, 651, 300, 651, 444, 586, 534, 556, 572, 548, 605, 550, 648, 550,
+  700, 550, 752, 572, 800, 603,
+]
+const feixe = Array.from({ length: 10 }, (_, i) => {
+  const [x, y, ...resto] = primeira.map((p, k) => Math.round(p + ((ultima[k]! - p) * i) / 9))
+  return `M${x} ${y}C${resto.join(' ')}`
+})
+---
+
+<section id="diferenciais" class="relative -scroll-mt-seam">
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <clipPath id="why-curva" clipPathUnits="objectBoundingBox">
+      <path d={`${curvaDesktop}L1 0Z`}></path>
+    </clipPath>
+    <clipPath id="why-curva-mobile" clipPathUnits="objectBoundingBox">
+      <path d={`${curvaMobile}L1 1L0 1Z`}></path>
+    </clipPath>
+  </svg>
+
+  <div class="why-stage seam-start seam-end z-[1] overflow-hidden">
+    <span aria-hidden="true" class="why-dots why-dots--top"></span>
+    <svg
+      class="why-lines pointer-events-none absolute bottom-0 left-0 hidden lg:block"
+      viewBox="0 440 800 217"
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="url(#why-linha)"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="why-linha" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+          <stop stop-color="#8fcbf9" stop-opacity="0.2"></stop>
+          <stop offset="0.38" stop-color="#6bb9f6" stop-opacity="0.85"></stop>
+          <stop offset="0.72" stop-color="#6bb9f6" stop-opacity="0.85"></stop>
+          <stop offset="1" stop-color="#8fcbf9" stop-opacity="0.1"></stop>
+        </linearGradient>
+      </defs>
+      {feixe.map((d, i) => (
+        <path
+          d={d}
+          stroke-width={i ? 1 : 1.5}
+          stroke-opacity={i ? 0.5 : 1}
+          vector-effect="non-scaling-stroke"
+        />
+      ))}
+    </svg>
+
+    <div class="relative z-[2] mx-auto max-w-top px-6 lg:flex lg:min-h-[clamp(28rem,38.2vw,37rem)] lg:items-center lg:px-10">
+      <div class="relative pt-11 lg:ml-6 lg:max-w-[23.5rem] lg:py-10 xl:ml-[1.9rem] xl:max-w-[clamp(28rem,37vw,34.25rem)] xl:pt-[3.1rem]">
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute top-2.5 -left-6 hidden h-6 w-7 border-t-2 border-l-2 border-brand-cobalt/70 lg:block"
+        ></span>
+
+        <p class="flex items-center gap-3.5 font-sans text-[12px] font-semibold tracking-[0.09em] text-brand-ink/85 uppercase sm:text-[15px] lg:text-[13px] xl:text-[clamp(13px,1.04vw,15.5px)]">
+          <span
+            aria-hidden="true"
+            class="size-2.5 shrink-0 bg-brand-cobalt sm:size-3 lg:size-[11px] xl:size-[clamp(11px,0.87vw,13px)]"
+          ></span>
+          {why.eyebrow}
+        </p>
+
+        <h2 class="mt-4 font-display text-[clamp(1.6rem,8.3vw,2.05rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-brand-ink sm:text-[2.9rem] lg:mt-5 lg:whitespace-nowrap lg:text-[2.2rem] lg:leading-[0.98] xl:mt-6 xl:text-[clamp(2.8rem,3.52vw,3.28rem)]">
+          {why.titleLines.map((line, i) => (
+            <>
+              {i > 0 && ' '}
+              {i > 0 && <br class="hidden sm:block" />}
+              {line}
+            </>
+          ))}
+        </h2>
+
+        <span
+          aria-hidden="true"
+          class="mt-5 block h-1.5 w-16 rounded-full bg-brand-cobalt xl:mt-[1.4rem] xl:h-[7px] xl:w-[4.5rem]"
+        ></span>
+
+        <p class="mt-5 font-sans text-base leading-relaxed font-medium text-brand-ink/85 sm:text-lg lg:max-w-[22.5rem] lg:text-[15px] xl:max-w-[clamp(25.5rem,33.5vw,31rem)] xl:text-[clamp(0.98rem,1.2vw,1.1rem)] xl:leading-[1.56]">
+          {why.text}
+        </p>
+
+        <Button
+          cta="diferenciais-cta"
+          variant="cobalt"
+          class="mt-7 w-full py-4 sm:w-auto sm:px-8 lg:py-3.5 xl:mt-8 xl:gap-3 xl:py-[1.06rem] xl:text-[clamp(1rem,1.245vw,1.15rem)]"
+        >
+          {cta.primary}
+        </Button>
+      </div>
+    </div>
+
+    {/* Foto em curva: no celular vem depois do texto; no desktop sangra até a borda direita */}
+    <div class="why-photo relative mt-8 h-[clamp(280px,80vw,470px)] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto">
+      <svg
+        class="pointer-events-none absolute inset-0 h-full w-full overflow-visible lg:hidden"
+        viewBox="0 0 1 1"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 .05C.2 -.02 .5 -.03 .9 .058L.9 .3L0 .3Z" fill="#0151ad"></path>
+      </svg>
+      <svg
+        class="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
+        viewBox="0 0 1 1"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="why-azul-1" x1="1" y1="0" x2="0" y2="1">
+            <stop stop-color="#014490"></stop>
+            <stop offset="1" stop-color="#0359c2"></stop>
+          </linearGradient>
+          <linearGradient id="why-azul-2">
+            <stop offset="0.2" stop-color="#0052ac"></stop>
+            <stop offset="1" stop-color="#00336d"></stop>
+          </linearGradient>
+          <linearGradient id="why-claro" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#95cbfa"></stop>
+            <stop offset="1" stop-color="#73b9fc"></stop>
+          </linearGradient>
+        </defs>
+        <path
+          d={desce('M.136 0C.127 .026 .045 .182 .002 .48L.35 .4L.35 -.12L.18 -.12Z')}
+          fill="url(#why-azul-1)"
+        ></path>
+        <path d={desce('M.449 1L.449 .8L1 .6L1 1Z')} fill="url(#why-azul-2)"></path>
+        <path
+          d={desce(
+            'M.003 .466C-.007 .51 -.012 .55 -.012 .606C-.012 .811 .135 .971 .336 .976L.336 .6Z',
+          )}
+          fill="url(#why-claro)"
+          fill-opacity="0.55"
+        ></path>
+      </svg>
+      <span aria-hidden="true" class="why-dots why-dots--bottom"></span>
+
+      <div class="why-shape absolute inset-0">
+        <Picture
+          src={why.scene.src}
+          alt={why.scene.alt}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 1024px) 57vw, 100vw"
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[50%_70%]"
+          pictureAttributes={{ class: 'block h-full w-full' }}
+        />
+        <Picture
+          src={why.person.src}
+          alt={why.person.alt}
+          widths={[480, 720, 960, 1220]}
+          sizes="(min-width: 1280px) 680px, (min-width: 1024px) 520px, 92vw"
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          loading="lazy"
+          decoding="async"
+          class="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 lg:left-[52.6%] lg:h-[calc((100%-var(--spacing-seam))*0.94)]"
+          pictureAttributes={{ class: 'contents' }}
+        />
+      </div>
+
+      <svg
+        class="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 1 1"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2.5"
+        aria-hidden="true"
+      >
+        <path d={curvaMobile} vector-effect="non-scaling-stroke" class="lg:hidden"></path>
+        <path d={curvaDesktop} vector-effect="non-scaling-stroke" class="hidden lg:block"></path>
+      </svg>
+    </div>
+  </div>
+
+  {/* Os cinco diferenciais: lista com linhas no celular, colunas a partir de 1024 px */}
+  <div class="seam-start bg-[linear-gradient(180deg,transparent_45%,#eef5fd),linear-gradient(90deg,#f1f7fd,#eef4fb)]">
+    <ul class="mx-auto grid max-w-top px-6 pt-3 pb-6 lg:grid-cols-[255fr_277fr_284fr_287fr_257fr] lg:px-10 lg:pt-9 lg:pb-12">
+      {why.reasons.map((reason) => (
+        <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-[#c8d5e6] py-4 not-first:border-t sm:grid-cols-[2rem_minmax(0,2fr)_minmax(0,3fr)] sm:gap-x-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:content-start lg:gap-x-[clamp(0.75rem,1.8vw,1.6rem)] lg:gap-y-3.5 lg:pt-0 lg:pr-2.5 xl:pr-4 lg:pb-2.5 lg:not-first:border-t-0 lg:not-first:border-l lg:not-first:pl-[clamp(1rem,2.6vw,2.4rem)]">
+          <Icon name={reason.icon} class="-mx-1 size-10 text-brand-cobalt lg:size-8 xl:size-10" />
+          <h3 class="font-display text-[1.05rem] leading-[1.18] font-extrabold tracking-[-0.02em] text-brand-ink sm:text-lg lg:flex lg:min-h-[2.36em] lg:items-center lg:text-[15px] lg:text-balance xl:text-[clamp(1.05rem,1.3vw,1.2rem)]">
+            {reason.title}
+          </h3>
+          <p class="col-start-2 font-sans text-[15px] leading-snug text-brand-ink/85 sm:col-start-3 font-medium sm:text-base lg:col-span-2 lg:col-start-1 lg:text-[13.5px] xl:text-[clamp(0.9rem,1.15vw,1.05rem)] xl:leading-[1.32]">
+            {reason.description}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why-stage {
+    background: linear-gradient(180deg, #f3f8fe 0%, #fbfcfe 14%, #fcfdfe 45%, #f4f9fd 100%);
+  }
+
+  .why-shape {
+    clip-path: url('#why-curva-mobile');
+  }
+
+  .why-dots {
+    display: none;
+  }
+
+  @media (width >= 64rem) {
+    /* A mesma distância do centro em toda largura: a foto cresce só para a direita. */
+    .why-photo {
+      left: calc(50% - clamp(4rem, 6.4vw, 5.6rem));
+    }
+
+    .why-lines {
+      width: calc(50% - 2.5rem);
+      height: clamp(9rem, 12.6vw, 12rem);
+    }
+
+    .why-shape {
+      clip-path: url('#why-curva');
+    }
+
+    .why-dots {
+      display: block;
+      position: absolute;
+      background-image: radial-gradient(circle, currentColor 1.9px, transparent 2.5px);
+    }
+
+    .why-dots--top {
+      top: calc(var(--spacing-seam) + 0.75rem);
+      left: calc(50% - clamp(10.5rem, 16.3vw, 15.35rem));
+      width: 11.8rem;
+      height: 4.9rem;
+      color: #a9d0f8;
+      background-size: 19.6px 19.6px;
+      mask-image: linear-gradient(to right, black 65%, rgb(0 0 0 / 0.25));
+      -webkit-mask-image: linear-gradient(to right, black 65%, rgb(0 0 0 / 0.25));
+    }
+
+    .why-dots--bottom {
+      right: 2.25rem;
+      bottom: 2.25rem;
+      width: 7rem;
+      height: 4.3rem;
+      color: #58b2f6;
+      background-size: 18.6px 17.2px;
+    }
+  }
+</style>

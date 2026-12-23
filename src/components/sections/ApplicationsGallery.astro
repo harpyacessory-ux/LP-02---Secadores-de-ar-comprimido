@@ -1,0 +1,141 @@
+---
+/**
+ * Galeria de aplicações no visual que o responsável pediu por imagem (docs/BRIEFING.md, "Aplicações e perguntas").
+ * Substitui o componente da biblioteca B2.
+ *
+ * Cabeçalho centrado e 4 cards, dois por linha no desktop, com a foto à esquerda; no celular ela fica em cima.
+ * Entre 1024 e 1279 px a seta sobe para o canto do card: na linha do texto, ela faria o card crescer e a foto
+ * cortar os produtos.
+ * O card inteiro é o CTA e leva a #cotacao. `tone` e `rhythm`, que a página passa pela composição, não são
+ * lidos aqui: o fundo e o respiro são os da imagem.
+ */
+import { Image } from 'astro:assets'
+import Icon from '@components/Icon.astro'
+import SectionHeader from '@components/SectionHeader.astro'
+import { applications } from '@data/sections/aplicacoes'
+
+/** Arcos do canto esquerdo, do mais aberto para o mais fechado. */
+const arcs = Array.from({ length: 11 }, (_, i) => {
+  const k = 1 - i * 0.042
+  return `M0 ${(118 * k).toFixed(1)}C${(112 * k).toFixed(1)} ${(118 * k).toFixed(1)} ${(232 * k).toFixed(1)} ${(72 * k).toFixed(1)} ${(302 * k).toFixed(1)} 0`
+}).join('')
+---
+
+<section
+  id="aplicacoes"
+  class="seam-start overflow-hidden bg-neutral-light pt-[calc(var(--spacing-seam)+3.5rem)] pb-11 sm:pt-[calc(var(--spacing-seam)+4rem)]"
+>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-seam bottom-0 hidden lg:block"
+    aria-hidden="true"
+  >
+    <svg class="absolute top-0 left-0 w-[19rem] overflow-visible" viewBox="0 0 304 120" fill="none">
+      <path d="M0 -100V74C70 74 146 45 190 0V-100Z" fill="url(#aplicacoes-canto)"></path>
+      <path d={arcs} stroke="#e1eaf8"></path>
+      <defs>
+        <linearGradient
+          id="aplicacoes-canto"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="190"
+          y2="74"
+        >
+          <stop stop-color="#edf4fd"></stop>
+          <stop offset="1" stop-color="#edf4fd" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg
+      class="absolute top-0 right-0 w-[22.5rem] [mask-image:linear-gradient(90deg,transparent_3%,#000_40%)]"
+      viewBox="0 0 376 165"
+    >
+      <path
+        d="M10 107C75 87 140 20 245 19C300 19 340 40 376 59V165H60Z"
+        fill="url(#aplicacoes-onda-1)"
+      ></path>
+      <path
+        d="M40 104C136 118 196 95 246 60C291 29 336 11 376 5V56C341 50 296 54 256 70C216 88 176 125 130 152C110 134 80 116 40 104Z"
+        fill="url(#aplicacoes-onda-2)"
+      ></path>
+      <defs>
+        <linearGradient id="aplicacoes-onda-1" x2="0" y2="1">
+          <stop stop-color="#c9dffc" stop-opacity="0.85"></stop>
+          <stop offset="0.85" stop-color="#dfecfd" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="aplicacoes-onda-2">
+          <stop offset="0.3" stop-color="#b9d8fd" stop-opacity="0"></stop>
+          <stop offset="0.68" stop-color="#86bffa" stop-opacity="0.9"></stop>
+          <stop offset="1" stop-color="#b3d6fc" stop-opacity="0.75"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="relative mx-auto max-w-top px-6 lg:px-10">
+    <SectionHeader
+      eyebrow={applications.eyebrow}
+      title={applications.title}
+      highlight={applications.titleHighlight}
+      text={applications.text}
+      align="center"
+      width="4xl"
+      accent="dots"
+    />
+
+    <ul class="mt-9 grid gap-4 lg:grid-cols-2 lg:gap-5">
+      {applications.items.map((app, i) => (
+        <li>
+          <a
+            href="#cotacao"
+            data-cta={`aplicacoes-${app.id}`}
+            class="app-card group relative flex h-full flex-col rounded-[20px] border border-[#dde4ef] bg-neutral-light shadow-[0_14px_28px_-24px_rgba(2,38,89,0.55)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-electric/45 hover:shadow-[0_26px_46px_-28px_rgba(2,38,89,0.5)] sm:flex-row"
+          >
+            <span class="-m-px block aspect-[20/11] shrink-0 overflow-hidden rounded-[20px] bg-[#8d9db1] sm:w-[42%] lg:w-[44%] xl:w-[47.2%]">
+              <Image
+                src={app.photo.src}
+                alt={app.photo.alt}
+                format="webp"
+                widths={[400, 680, 1020]}
+                sizes="(min-width: 1440px) 316px, (min-width: 1280px) 23vw, (min-width: 1024px) 20vw, (min-width: 640px) 42vw, calc(100vw - 48px)"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+              />
+            </span>
+
+            <span class="flex min-w-0 flex-1 items-center gap-2 px-5 py-5 sm:pl-7 lg:py-3 lg:pr-3 lg:pl-4 xl:py-4 xl:pr-4 xl:pl-[clamp(1.15rem,2.1vw,2.1rem)]">
+              <span class="min-w-0 flex-1">
+                <span class="block font-display text-[1.35rem] leading-none font-extrabold text-brand-electric lg:text-lg xl:text-[clamp(1.2rem,1.5vw,1.4rem)]">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="mt-2.5 block font-display text-xl leading-[1.15] font-extrabold tracking-[-0.015em] text-brand-ink lg:text-[1.05rem] xl:text-[clamp(1.15rem,1.46vw,1.4rem)]">
+                  {app.label}
+                </span>
+                <span class="mt-2 block font-sans text-[15px] leading-normal text-balance text-ink/85 lg:text-[13px] lg:leading-[1.45] xl:text-[clamp(0.84rem,1.02vw,0.98rem)]">
+                  {app.description}
+                </span>
+              </span>
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ecf3fd] text-brand-electric transition-[background-color,color,transform] duration-300 group-hover:translate-x-0.5 group-hover:bg-brand-electric group-hover:text-neutral-light lg:absolute lg:top-3 lg:right-3 lg:size-8 xl:static xl:size-10">
+                <Icon name="arrow-right" class="size-5 stroke-2 lg:size-4 xl:size-[1.35rem]" />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .app-card,
+    .app-card * {
+      transition: none !important;
+    }
+
+    .app-card:hover {
+      transform: none;
+    }
+  }
+</style>

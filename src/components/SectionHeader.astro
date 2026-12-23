@@ -1,0 +1,138 @@
+---
+/**
+ * Cabeçalho de seção na anatomia do padrão (PROMPT-PADRAO-LP, item 5):
+ * eyebrow → mt-3 → H2 → mt-3 → parágrafo. Com `rule`, entra o traço laranja e o
+ * espaçamento sobe para mt-5, como nos blocos navy e na conversão.
+ *
+ * Toda seção da biblioteca usa este componente em vez de repetir as classes: é o
+ * que mantém a escala tipográfica idêntica entre seções escritas em momentos
+ * diferentes.
+ */
+import Eyebrow from './Eyebrow.astro'
+
+interface Props {
+  eyebrow: string
+  title: string
+  text?: string
+  /** `center` só em galerias simétricas (GUIA-LAYOUT, item 1). */
+  align?: 'left' | 'center'
+  /** Largura do texto: 1 frase → `xl`, 2 frases → `2xl`, centrado → `4xl`. */
+  width?: 'xl' | '2xl' | '4xl'
+  /** `light` = texto sobre navy. */
+  tone?: 'dark' | 'light'
+  /** Traço entre H2 e parágrafo. */
+  rule?: boolean
+  /** Trecho do título em azul. */
+  highlight?: string
+  /** `blue`, `tag` e `dots` = seções redesenhadas por imagem, com título maior (docs/BRIEFING.md). */
+  accent?: 'orange' | 'blue' | 'tag' | 'dots'
+  class?: string
+}
+
+const {
+  eyebrow,
+  title,
+  text,
+  align = 'left',
+  width = '2xl',
+  tone = 'dark',
+  rule = false,
+  highlight,
+  accent = 'orange',
+  class: className = '',
+} = Astro.props
+
+/** Escala do padrão B2. */
+const standard = {
+  wrap: { xl: 'max-w-xl', '2xl': 'max-w-2xl', '4xl': 'max-w-4xl' }[width],
+  eyebrow: '',
+  title: `sm:text-4xl leading-tight ${tone === 'light' ? 'text-neutral-light' : 'text-ink'}`,
+  text: tone === 'light' ? 'text-neutral-light/75' : 'text-ink-soft',
+}
+
+/** Escala das seções redesenhadas: quanto mais largo o cabeçalho, maior o título. */
+const redesigned = {
+  xl: {
+    wrap: 'max-w-[30rem]',
+    eyebrow: 'text-[12px] sm:text-[13px] xl:text-[clamp(13px,0.96vw,15px)]',
+    title: 'sm:text-[2.1rem] xl:text-[clamp(2.2rem,2.7vw,2.6rem)]',
+    text: 'max-w-[24em] xl:text-[clamp(1rem,1.13vw,1.12rem)]',
+  },
+  '2xl': {
+    wrap: 'max-w-[46rem]',
+    eyebrow: '',
+    title: 'sm:text-4xl lg:text-[2.6rem] xl:text-[clamp(2.6rem,3.05vw,3.1rem)]',
+    text: 'max-w-[37.5em] xl:text-[clamp(1rem,1.13vw,1.15rem)]',
+  },
+  '4xl': {
+    wrap: 'max-w-[62rem]',
+    eyebrow:
+      accent === 'dots' ? 'text-[12px] sm:text-[15px] xl:text-[clamp(15px,1.16vw,18px)]' : '',
+    title: 'sm:text-4xl lg:text-[2.6rem] xl:text-[clamp(2.6rem,3.4vw,3.4rem)]',
+    text:
+      align === 'center'
+        ? 'mx-auto max-w-[52em] text-balance xl:text-[clamp(1rem,1.1vw,1.1rem)]'
+        : 'max-w-[44em] xl:text-[clamp(1.05rem,1.28vw,1.25rem)]',
+  },
+}[width]
+
+const look =
+  accent === 'orange'
+    ? standard
+    : {
+        ...redesigned,
+        title: `${rule ? 'leading-[1.06]' : 'leading-[1.12]'} tracking-[-0.025em] text-brand-ink ${redesigned.title}`,
+        text: `text-ink/85 sm:text-base ${redesigned.text}`,
+      }
+
+const [before, after] = highlight ? title.split(highlight) : [title]
+if (highlight && after === undefined)
+  throw new Error(`SectionHeader: "${highlight}" não faz parte do título "${title}".`)
+---
+
+<div class:list={[look.wrap, align === 'center' && 'mx-auto text-center', className]}>
+  <Eyebrow tone={tone === 'light' ? 'light' : 'dark'} accent={accent} class={look.eyebrow}>
+    {eyebrow}
+  </Eyebrow>
+
+  <h2
+    class:list={[
+      'font-display text-3xl font-extrabold',
+      accent === 'tag' ? 'mt-4' : accent === 'dots' && rule ? 'mt-2' : 'mt-3',
+      accent === 'dots' && 'text-balance',
+      look.title,
+    ]}
+  >
+    {before}
+    {highlight && (
+      <span class={accent === 'dots' ? 'text-brand-electric' : 'text-brand-royal'}>
+        {highlight}
+      </span>
+    )}
+    {after}
+  </h2>
+
+  {rule && (
+    <span
+      aria-hidden="true"
+      class:list={[
+        'block h-[3px] w-16',
+        accent === 'orange' ? 'mt-5 bg-accent-orange' : 'mt-4 bg-brand-electric',
+        align === 'center' && 'mx-auto',
+      ]}
+    />
+  )}
+
+  {text && (
+    <p
+      class:list={[
+        'font-sans text-[15px]',
+        accent !== 'orange' && rule ? 'mt-4 leading-normal' : 'leading-relaxed',
+        accent === 'orange' && rule ? 'mt-5' : !rule && 'mt-3',
+        look.text,
+      ]}
+    >
+      {text}
+    </p>
+  )}
+</div>

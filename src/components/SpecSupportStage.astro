@@ -1,0 +1,99 @@
+---
+/**
+ * Palco da tabela técnica e do painel de apoio, lado a lado no desktop, como na imagem que o responsável enviou
+ * em 22/12/2026 (docs/BRIEFING.md, "Tabela e dados para a cotação").
+ *
+ * As duas seguem como seções independentes, cada uma com a sua âncora de sitelink. A tabela ocupa as duas
+ * colunas em subgrid (cabeçalho em cima, tabela embaixo) e o painel entra na célula ao lado dela, com a mesma
+ * altura. Sem suporte a subgrid, ficam empilhadas, como no celular.
+ *
+ * O fundo e os respiros do padrão ficam aqui, e não nas seções.
+ */
+
+/** Malhas de pontos dos cantos: quantos pontos tem cada linha. */
+const step = 26
+const topRight = [8, 8, 8, 7, 4].flatMap((count, row) =>
+  Array.from({ length: count }, (_, i) => ({
+    x: 188 - i * step,
+    y: 6 + row * step,
+    r: 3.4 - i * 0.2,
+  })),
+)
+const bottomLeft = [2, 4, 6, 8].flatMap((count, row) =>
+  Array.from({ length: count }, (_, i) => ({
+    x: 6 + i * step,
+    y: 6 + row * step,
+    r: 3.4 - i * 0.24,
+  })),
+)
+---
+
+<div class="stage seam-start seam-end z-[1] overflow-hidden pt-[calc(var(--spacing-seam)+3.5rem)] pb-14 sm:pt-[calc(var(--spacing-seam)+5rem)] lg:pb-20">
+  <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+    <svg
+      class="absolute top-0 left-0 h-[calc(var(--spacing-seam)+9rem)] w-32"
+      viewBox="0 0 118 130"
+      preserveAspectRatio="none"
+    >
+      <path d="M0 0H118C84 14 44 92 0 130Z" fill="#e3edfa"></path>
+    </svg>
+    <svg
+      class="absolute right-0 bottom-0 h-[26rem] w-[28rem]"
+      viewBox="0 0 448 416"
+      preserveAspectRatio="none"
+    >
+      <path d="M448 22C392 64 374 124 366 204C340 324 162 324 22 416H448Z" fill="#e4edfa"></path>
+      <path d="M448 154C422 224 332 324 197 416H448Z" fill="#d4e2f5"></path>
+    </svg>
+    <svg
+      class="absolute top-[calc(var(--spacing-seam)+0.25rem)] right-3.5 w-[12.1rem]"
+      viewBox="0 0 194 116"
+      fill="#4a86de"
+    >
+      {topRight.map(({ x, y, r }) => (
+        <circle cx={x} cy={y} r={r.toFixed(2)} />
+      ))}
+    </svg>
+    <svg class="absolute bottom-9 left-10 w-[12.1rem]" viewBox="0 0 194 90" fill="#4a86de">
+      {bottomLeft.map(({ x, y, r }) => (
+        <circle cx={x} cy={y} r={r.toFixed(2)} />
+      ))}
+    </svg>
+  </div>
+
+  <div class="stage__grid relative mx-auto grid max-w-top gap-6 px-6 lg:px-10">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .stage {
+    background: linear-gradient(135deg, #eef4fc 0%, #f9fbfe 24%, #fafbfe 62%, #edf3fc 100%);
+  }
+
+  @media (width >= 64rem) {
+    @supports (grid-template-rows: subgrid) {
+      .stage__grid {
+        grid-template-rows: auto 1fr;
+        grid-template-columns: minmax(0, 1.92fr) minmax(0, 1fr);
+        gap: 2.25rem 1.4rem;
+      }
+
+      .stage__grid > :global(#especificacoes) {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-template-columns: subgrid;
+        grid-area: 1 / 1 / 3 / 3;
+        gap: inherit;
+      }
+
+      .stage__grid > :global(#especificacoes) > :global(:first-child) {
+        grid-column: 1 / -1;
+      }
+
+      .stage__grid > :global(#identificar) {
+        grid-area: 2 / 2;
+      }
+    }
+  }
+</style>

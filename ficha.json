@@ -1,0 +1,421 @@
+{
+  "ficha": 1,
+  "gerado": "2026-12-23T14:46:23.265Z",
+  "origem": "docs/FICHA-LP.md",
+  "padrao": "2.8.0",
+  "cliente": "PROFILTRO",
+  "produto": "Secadores de ar comprimido",
+  "composicao": [
+    "vitrine",
+    "identificar",
+    "aplicacoes",
+    "diferenciais"
+  ],
+  "site": {
+    "brand": "Profiltro Microfiltração de Gases e Líquidos",
+    "brandShort": "PROFILTRO",
+    "product": "Secadores de ar comprimido",
+    "context": "especificação, compra e reposição",
+    "url": "https://lp-02-profiltro.vercel.app/",
+    "address": "Av. Dr. Paulo Moutram, 333 - Jardim Paulista I, Jundiaí - SP",
+    "privacyUrl": "https://www.profiltro.com.br/politica-privacidade-br",
+    "whatsapp": "",
+    "shortcodes": {
+      "chat": "[atendimento_chat id=\"default\"]",
+      "form": "[atendimento_form id=\"default-form\"]"
+    }
+  },
+  "campanha": {
+    "negatives": [
+      "purificador doméstico",
+      "filtro torneira",
+      "ar condicionado residencial",
+      "filtro cabine carro",
+      "filtro óleo motor",
+      "compressor portátil",
+      "compressor odontológico",
+      "filtro piscina"
+    ],
+    "forbidden": [
+      "exclusivo",
+      "exclusiva",
+      "distribuidor autorizado",
+      "distribuidora autorizada",
+      "representante oficial",
+      "melhor relação custo x benefício do mercado",
+      "líder do mercado",
+      "5 psi da concorrência",
+      "R$ 5.460",
+      "garantia de 10 anos",
+      "inspeção ASME",
+      "garantia efetiva de ar seco"
+    ],
+    "mainKeyword": "secador ar comprimido",
+    "areaAtendida": "estado de São Paulo",
+    "onde": "provas do topo, selo da cotação e texto da cotação",
+    "familias": [
+      {
+        "nome": "produto",
+        "termos": [
+          "secador ar comprimido refrigeração",
+          "secador frigorífico industrial",
+          "secador adsorção ar comprimido",
+          "secador dessecante industrial"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "modelo",
+        "termos": [
+          "PoleStar Smart E",
+          "StarlettePlus E",
+          "CDAS HL",
+          "KA-MT secador",
+          "OFAS HL"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "marca",
+        "termos": [
+          "secador Parker"
+        ],
+        "responde": "vitrine"
+      },
+      {
+        "nome": "cotacao",
+        "termos": [
+          "variantes com fornecedor",
+          "variantes com cotação",
+          "variantes com reposição"
+        ],
+        "responde": "identificar"
+      },
+      {
+        "nome": "preco",
+        "termos": [
+          "variantes com preço"
+        ],
+        "responde": null
+      }
+    ]
+  },
+  "publico": [
+    "Utilidades",
+    "Manutenção e PCM",
+    "Engenharia de processos",
+    "Qualidade",
+    "Compras"
+  ],
+  "marcas": {
+    "usarLogos": false,
+    "nomes": [
+      "Parker Hiross",
+      "Parker Zander",
+      "Parker domnick hunter"
+    ],
+    "autorizacao": "informada pelo usuário (o cliente tem autorização); documento ainda não anexado"
+  },
+  "tokens": {
+    "padrao": true
+  },
+  "conteudo": {
+    "title": "Secador de ar comprimido Parker | PROFILTRO",
+    "description": "Secador de ar comprimido Parker por refrigeração e adsorção: StarlettePlus-E, PoleStar Smart-E, CDAS HL e KA-MT. Cotação para todo o estado de SP.",
+    "hero": {
+      "eyebrow": "Tratamento de ar comprimido em Jundiaí, SP",
+      "title": "Secador de ar comprimido Parker por refrigeração e adsorção",
+      "text": "StarlettePlus-E, PoleStar Smart-E, DRD, CDAS HL, KA-MT, OFAS HL e PNEUDRI MX, com seleção pelo ponto de orvalho da sua operação.",
+      "publico": "Atendimento B2B para indústrias",
+      "points": [
+        {
+          "icon": "clock",
+          "line1": "41 anos de",
+          "line2": "experiência acumulada"
+        },
+        {
+          "icon": "layers",
+          "line1": "Refrigeração e",
+          "line2": "adsorção Parker"
+        },
+        {
+          "icon": "pin",
+          "line1": "Atendimento em",
+          "line2": "todo o estado de SP"
+        }
+      ],
+      "ctaSecundario": "Enviar dados da aplicação",
+      "necessidades": {
+        "titulo": "O que você precisa resolver?",
+        "cartoes": [
+          {
+            "texto": "Umidade na rede da fábrica",
+            "interesse": "Secadores por refrigeração"
+          },
+          {
+            "texto": "Ar em contato com o produto",
+            "interesse": "Secadores por adsorção"
+          },
+          {
+            "texto": "Ar seco para instrumentos",
+            "interesse": "Secadores por adsorção"
+          },
+          {
+            "texto": "Tubulação externa no frio",
+            "interesse": "Secadores por adsorção"
+          },
+          {
+            "texto": "Substituir o secador atual",
+            "interesse": "Substituição do secador atual"
+          }
+        ]
+      }
+    },
+    "quote": {
+      "eyebrow": "Solicite sua cotação",
+      "title": "Informe os dados da aplicação e solicite uma cotação técnica.",
+      "text": "Atendimento B2B para especificação e reposição conforme a necessidade, em todo o estado de São Paulo.",
+      "trust": [
+        {
+          "icon": "sliders",
+          "label": "Seleção técnica"
+        },
+        {
+          "icon": "factory",
+          "label": "Atendimento B2B"
+        },
+        {
+          "icon": "pin",
+          "label": "Atendimento em todo o estado de SP"
+        }
+      ]
+    }
+  },
+  "secoes": {
+    "vitrine": {
+      "dataExport": "showcase",
+      "data": "vitrine.ts",
+      "conteudo": {
+        "eyebrow": "Soluções Parker",
+        "title": "Secadores Parker para ar comprimido",
+        "text": "Três modelos por refrigeração e quatro por adsorção, para secar o ar conforme o ponto de orvalho que o seu processo exige.",
+        "groups": [
+          {
+            "id": "refrigeracao",
+            "label": "Secadores por refrigeração",
+            "text": "Controle de umidade por refrigeração."
+          },
+          {
+            "id": "adsorcao",
+            "label": "Secadores por adsorção",
+            "text": "Secagem para requisitos de ponto de orvalho."
+          }
+        ],
+        "items": [
+          {
+            "id": "sps",
+            "group": "refrigeracao",
+            "title": "StarlettePlus-E (SPS)",
+            "description": "Refrigeração com ponto de orvalho de +3 °C e baixa perda de carga.",
+            "photo": "Secador por refrigeração Parker StarlettePlus-E"
+          },
+          {
+            "id": "pse",
+            "group": "refrigeracao",
+            "title": "PoleStar Smart-E (PSE)",
+            "description": "Secagem por refrigeração com controle da umidade da rede.",
+            "photo": "Secador por refrigeração Parker PoleStar Smart"
+          },
+          {
+            "id": "drd",
+            "group": "refrigeracao",
+            "title": "DRD",
+            "description": "Massa fria, dreno duplo integrado e separador tipo Demister.",
+            "photo": "Secador por refrigeração Parker, modelo DRD"
+          },
+          {
+            "id": "cdas-hl",
+            "group": "adsorcao",
+            "title": "CDAS HL",
+            "description": "Adsorção sem aquecimento, ponto de orvalho de -40 °C de série.",
+            "photo": "Secadores por adsorção Parker CDAS HL"
+          },
+          {
+            "id": "ka-mt",
+            "group": "adsorcao",
+            "title": "KA-MT",
+            "description": "Adsorção compacta para o ponto de uso, com pré e pós-filtro.",
+            "photo": "Secadores por adsorção Parker KA-MT em dois tamanhos"
+          },
+          {
+            "id": "ofas-hl",
+            "group": "adsorcao",
+            "title": "OFAS HL",
+            "description": "Adsorção para ar seco com redução de óleo, conforme configuração.",
+            "photo": "Secador por adsorção Parker OFAS HL"
+          },
+          {
+            "id": "pneudri-mx",
+            "group": "adsorcao",
+            "title": "PNEUDRI MX",
+            "description": "Adsorção modular sem aquecimento, de -40 °C ou -70 °C.",
+            "photo": "Secador por adsorção modular Parker PNEUDRI MX"
+          }
+        ]
+      }
+    },
+    "identificar": {
+      "dataExport": "supportPanel",
+      "data": "identificar.ts",
+      "conteudo": {
+        "eyebrow": "Suporte à especificação",
+        "title": "Quais dados enviar para a cotação?",
+        "microcopy": "Atendimento B2B para especificação e reposição.",
+        "text": "Envie os parâmetros da aplicação ou o modelo do secador atual. A seleção técnica parte desses dados.",
+        "items": [
+          {
+            "icon": "arrow-right",
+            "label": "Vazão",
+            "hint": "máxima, em m³/h ou cfm"
+          },
+          {
+            "icon": "gauge",
+            "label": "Pressão",
+            "hint": "mínima de operação, em bar g"
+          },
+          {
+            "icon": "thermometer",
+            "label": "Temperatura",
+            "hint": "máxima do ar na entrada"
+          },
+          {
+            "icon": "droplet",
+            "label": "Ponto de orvalho",
+            "hint": "o que o processo exige"
+          },
+          {
+            "icon": "sun",
+            "label": "Temperatura ambiente",
+            "hint": "máxima, no verão"
+          },
+          {
+            "icon": "barcode",
+            "label": "Secador atual",
+            "hint": "modelo ou código"
+          }
+        ]
+      }
+    },
+    "aplicacoes": {
+      "dataExport": "applications",
+      "data": "aplicacoes.ts",
+      "conteudo": {
+        "eyebrow": "Seleção para seu processo",
+        "title": "Onde secar o ar comprimido",
+        "text": "O ponto de orvalho muda conforme o uso: da rede geral da fábrica ao ar que toca o produto.",
+        "items": [
+          {
+            "id": "rede-geral",
+            "label": "Rede geral da fábrica",
+            "description": "Refrigeração com ponto de orvalho de 3 a 10 °C atende muitos usos.",
+            "photo": "Secadores por refrigeração Parker StarlettePlus-E e PoleStar Smart"
+          },
+          {
+            "id": "alimento-farmaco",
+            "label": "Contato com alimento e fármaco",
+            "description": "Adsorção para ar que toca o produto ou a embalagem.",
+            "photo": "Linha de seleção de maçãs com ventosas pneumáticas"
+          },
+          {
+            "id": "instrumentos",
+            "label": "Instrumentos e usos críticos",
+            "description": "Ar sem água líquida para instrumentação e controle.",
+            "photo": "Secadores por adsorção Parker KA-MT para ponto de uso"
+          },
+          {
+            "id": "tubulacao-externa",
+            "label": "Tubulação externa",
+            "description": "Ponto de orvalho baixo onde o frio condensa água na linha.",
+            "photo": "Secadores por adsorção Parker PNEUDRI MX e CDAS HL"
+          }
+        ]
+      }
+    },
+    "diferenciais": {
+      "dataExport": "why",
+      "data": "diferenciais.ts",
+      "conteudo": {
+        "eyebrow": "Por que a PROFILTRO",
+        "titleLines": [
+          "Umidade no ar vira",
+          "água na sua rede."
+        ],
+        "text": "O ar que entra no sistema contém vapor de água. Quando esfria na tubulação, esse vapor vira água líquida. O secador retira a umidade antes que ela chegue ao processo.",
+        "reasons": [
+          {
+            "icon": "clock",
+            "title": "Experiência acumulada",
+            "description": "41 anos de experiência na seleção de soluções."
+          },
+          {
+            "icon": "sliders",
+            "title": "Seleção pelo orvalho",
+            "description": "Refrigeração ou adsorção conforme o processo pede."
+          },
+          {
+            "icon": "bolt",
+            "title": "Baixa perda de carga",
+            "description": "StarlettePlus-E com perda média de 1,45 psi."
+          },
+          {
+            "icon": "check",
+            "title": "Testado na fábrica",
+            "description": "Ponto de orvalho e vazamento testados em cada SPS."
+          },
+          {
+            "icon": "layers",
+            "title": "Ar classificado",
+            "description": "CDAS HL com classe ISO 8573-1 2:2:2 com OIL-X."
+          }
+        ]
+      }
+    }
+  },
+  "assets": {
+    "pendentes": []
+  },
+  "fora": {
+    "especificacoes": {
+      "veredicto": "completo",
+      "falta": null
+    },
+    "perguntas": {
+      "veredicto": "completo",
+      "falta": null
+    },
+    "linhas": {
+      "veredicto": "nao-se-aplica",
+      "falta": "a vitrine de 7 itens em 2 grupos responde às mesmas famílias, e as duas seções competem entre si"
+    },
+    "situacoes": {
+      "veredicto": "insuficiente",
+      "falta": "o material não descreve situações de compra reativa"
+    },
+    "processo": {
+      "veredicto": "nao-se-aplica",
+      "falta": "o apoio aceita um só bloco navy e \"identificar\" está completo; as 4 etapas ainda dependem de o cliente confirmar o processo"
+    },
+    "segmentos": {
+      "veredicto": "insuficiente",
+      "falta": "os setores do briefing são hipótese de mercado, sem equipamento por setor e sem foto"
+    },
+    "clientes": {
+      "veredicto": "insuficiente",
+      "falta": "nenhuma logo de cliente autorizada e só um número com fonte"
+    },
+    "escopo": {
+      "veredicto": "nao-se-aplica",
+      "falta": "a oferta não é consolidação de compras de itens diferentes"
+    }
+  }
+}

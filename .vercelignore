@@ -1,0 +1,6 @@
+.vercel
+node_modules
+.env*
+# material interno do cliente (briefing e originais)
+LP0*-Profiltro-*.md
+LP0*-Profiltro-*.zip
