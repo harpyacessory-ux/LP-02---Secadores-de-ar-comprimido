@@ -28,16 +28,14 @@ As duas exigem nova publicação para valer.
 
 ## Âncoras para sitelinks e URLs finais
 
-| Destino              | Âncora            |
-| -------------------- | ----------------- |
-| Todas as soluções    | `#vitrine`        |
-| Grupo Refrigeração   | `#refrigeracao`   |
-| Grupo Adsorção       | `#adsorcao`       |
-| Tabela CDAS HL       | `#especificacoes` |
-| Dados para a cotação | `#identificar`    |
-| Aplicações           | `#aplicacoes`     |
-| Perguntas            | `#perguntas`      |
-| Cotação              | `#cotacao`        |
+| Destino            | Âncora          |
+| ------------------ | --------------- |
+| Todas as soluções  | `#vitrine`      |
+| Grupo Refrigeração | `#refrigeracao` |
+| Grupo Adsorção     | `#adsorcao`     |
+| Aplicações         | `#aplicacoes`   |
+| Perguntas          | `#perguntas`    |
+| Cotação            | `#cotacao`      |
 
 O caminho planejado na campanha, `/secadores-ar-comprimido`, abre a mesma página.
 

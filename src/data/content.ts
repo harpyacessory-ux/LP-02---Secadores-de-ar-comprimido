@@ -72,7 +72,7 @@ export const hero = {
   banner: { src: heroBg, alt: 'Tubulação de ar comprimido em ambiente industrial' },
   products: {
     src: heroProdutos,
-    alt: 'Secadores Parker StarlettePlus-E, por refrigeração, e OFAS HL, por adsorção',
+    alt: 'Linha Parker de tratamento de ar e gases, com os secadores CDAS HL, PoleStar Smart e StarlettePlus',
   },
   points: [
     { icon: 'clock', line1: '41 anos de', line2: 'experiência acumulada' },

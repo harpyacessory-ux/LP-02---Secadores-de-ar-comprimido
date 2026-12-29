@@ -4,3 +4,6 @@ node_modules
 # material interno do cliente (briefing e originais)
 LP0*-Profiltro-*.md
 LP0*-Profiltro-*.zip
+# arquivos recebidos por mensagem: o que a página usa está em src/assets
+WhatsApp *
+videoplayback*

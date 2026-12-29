@@ -380,6 +380,10 @@ for (const [slug, bloco] of Object.entries(blocos)) {
 
 const plano = derivarComposicao(blocos, biblioteca)
 
+/** Fases que o responsável mandou tirar desta LP, registradas em `lp.manifest.json`. */
+const dispensas = manifestoAnterior?.dispensas ?? {}
+plano.lacunas = plano.lacunas.filter((l) => !dispensas[l.fase])
+
 for (const l of plano.lacunas)
   fail(
     `fase ${l.label}`,
@@ -398,8 +402,12 @@ for (const l of plano.lacunas)
 // Dois blocos navy no miolo é invariante do padrão; aqui é só confirmação de que a
 // derivação não se perdeu — se falhar, o bug é na regra, não na ficha.
 const navy = plano.escolhidas.filter((n) => n.navy).length
-if (!plano.lacunas.length && navy !== 2)
-  fail('composição', `a derivação produziu ${navy} bloco(s) navy; o padrão exige exatamente 2`)
+const navyEsperado = dispensas.apoio ? 1 : 2
+if (!plano.lacunas.length && navy !== navyEsperado)
+  fail(
+    'composição',
+    `a derivação produziu ${navy} bloco(s) navy; esta LP exige exatamente ${navyEsperado}`,
+  )
 
 /* -------------------------------------------------------------- assets */
 

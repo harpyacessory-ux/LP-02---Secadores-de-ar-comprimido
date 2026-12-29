@@ -67,7 +67,7 @@ campanha:
         - variantes com fornecedor
         - variantes com cotação
         - variantes com reposição
-      responde: identificar
+      responde: perguntas
     - nome: preco
       termos:
         - variantes com preço
@@ -188,102 +188,11 @@ blocos:
         description: Adsorção modular sem aquecimento, de -40 °C ou -70 °C.
         photo: Secador por adsorção modular Parker PNEUDRI MX
   especificacoes:
-    veredicto: completo
-    responde:
-      - modelo
-    papeis:
-      - Engenharia
-      - Manutenção
-      - Utilidades
-      - Compras
-    eyebrow: Consulte modelos Parker
-    title: Secadores CDAS HL por vazão e conexão
-    text: Pressão de 4 a 16 bar g. Ponto de orvalho de -40 °C de série; -70 °C e -20 °C como opção. Classe ISO 8573-1 2:2:2 no modelo de série, com pré e pós-filtro OIL-X.
-    columns:
-      - Modelo
-      - Conexão
-      - Vazão (m³/h)
-    noteIcon: info
-    note: Vazões para operação a 7 bar g, com referência a 20 °C. Outras condições sob consulta.
-    rows:
-      - id: cdas-hl-050
-        cells:
-          - CDAS HL 050
-          - 1/2"
-          - '55'
-        highlight: false
-      - id: cdas-hl-055
-        cells:
-          - CDAS HL 055
-          - 1/2"
-          - '70'
-        highlight: false
-      - id: cdas-hl-060
-        cells:
-          - CDAS HL 060
-          - 1/2"
-          - '90'
-        highlight: false
-      - id: cdas-hl-065
-        cells:
-          - CDAS HL 065
-          - 1/2"
-          - '110'
-        highlight: false
-      - id: cdas-hl-070
-        cells:
-          - CDAS HL 070
-          - 3/4"
-          - '150'
-        highlight: false
-      - id: cdas-hl-075
-        cells:
-          - CDAS HL 075
-          - 1"
-          - '185'
-        highlight: false
-      - id: cdas-hl-080
-        cells:
-          - CDAS HL 080
-          - 1"
-          - '220'
-        highlight: false
-      - id: cdas-hl-085
-        cells:
-          - CDAS HL 085
-          - 1 1/2"
-          - '300'
-        highlight: false
+    veredicto: nao-se-aplica
+    falta: retirado da página a pedido do responsável em 29/12/2026
   identificar:
-    veredicto: completo
-    responde:
-      - cotacao
-    papeis:
-      - Engenharia
-      - Compras
-    eyebrow: Suporte à especificação
-    title: Quais dados enviar para a cotação?
-    microcopy: Atendimento B2B para especificação e reposição.
-    text: Envie os parâmetros da aplicação ou o modelo do secador atual. A seleção técnica parte desses dados.
-    items:
-      - icon: arrow-right
-        label: Vazão
-        hint: máxima, em m³/h ou cfm
-      - icon: gauge
-        label: Pressão
-        hint: mínima de operação, em bar g
-      - icon: thermometer
-        label: Temperatura
-        hint: máxima do ar na entrada
-      - icon: droplet
-        label: Ponto de orvalho
-        hint: o que o processo exige
-      - icon: sun
-        label: Temperatura ambiente
-        hint: máxima, no verão
-      - icon: barcode
-        label: Secador atual
-        hint: modelo ou código
+    veredicto: nao-se-aplica
+    falta: retirado da página a pedido do responsável em 29/12/2026, junto com a tabela
   aplicacoes:
     veredicto: completo
     responde:
@@ -292,7 +201,7 @@ blocos:
       - Utilidades
       - Engenharia
     eyebrow: Seleção para seu processo
-    title: Onde secar o ar comprimido
+    title: O ar comprimido seco é fundamental em diversos processos
     text: 'O ponto de orvalho muda conforme o uso: da rede geral da fábrica ao ar que toca o produto.'
     items:
       - id: rede-geral
@@ -373,7 +282,7 @@ blocos:
     falta: o material não descreve situações de compra reativa
   processo:
     veredicto: nao-se-aplica
-    falta: o apoio aceita um só bloco navy e "identificar" está completo; as 4 etapas ainda dependem de o cliente confirmar o processo
+    falta: a fase de apoio foi dispensada pelo responsável; as 4 etapas ainda dependem de o cliente confirmar o processo
   segmentos:
     veredicto: insuficiente
     falta: os setores do briefing são hipótese de mercado, sem equipamento por setor e sem foto
@@ -399,7 +308,7 @@ conflitos:
 naoAplicado:
   - telefone, WhatsApp e e-mail comercial
   - verba, horários e metas da campanha
-  - vídeos do fabricante, artigos e texto institucional
+  - artigos e texto institucional
 ```
 
 # Ficha de execução: PROFILTRO, secadores de ar comprimido (LP 02)

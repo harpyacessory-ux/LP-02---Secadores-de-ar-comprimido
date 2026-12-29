@@ -4,8 +4,11 @@
  * Fotos recortadas rente ao produto, com fundo transparente: o cartão ajusta cada uma pela base.
  * O primeiro grupo vira o cabeçalho da grade; os seguintes, um cartão azul antes dos seus produtos.
  */
+import type { ImageMetadata } from 'astro'
 import type { Photo } from '@data/types'
 
+import videoCapa from '@assets/vitrine/polestar-smart-e.jpg'
+import videoPoleStar from '@assets/vitrine/polestar-smart-e.mp4'
 import produto1 from '@assets/vitrine/produto-1.png'
 import produto2 from '@assets/vitrine/produto-2.png'
 import produto3 from '@assets/vitrine/produto-3.png'
@@ -22,6 +25,14 @@ export interface ShowcaseGroup {
   text: string
   /** Âncora do grupo, para sitelinks e URL final por grupo de anúncio. */
   anchor: string
+}
+
+/** Vídeo ao lado do título: sem som, em repetição, com controles. */
+export interface ShowcaseVideo {
+  src: string
+  poster: ImageMetadata
+  /** Descrição para leitor de tela. */
+  label: string
 }
 
 export interface ShowcaseItem {
@@ -41,6 +52,11 @@ export const showcase = {
   eyebrow: 'Soluções Parker',
   title: 'Secadores Parker para ar comprimido',
   text: 'Três modelos por refrigeração e quatro por adsorção, para secar o ar conforme o ponto de orvalho que o seu processo exige.',
+  video: {
+    src: videoPoleStar,
+    poster: videoCapa,
+    label: 'Animação da Parker: como funciona o secador por refrigeração PoleStar Smart-E',
+  },
   groups: [
     {
       id: 'refrigeracao',
@@ -117,6 +133,7 @@ export const showcase = {
   eyebrow: string
   title: string
   text: string
+  video: ShowcaseVideo
   groups: readonly ShowcaseGroup[]
   items: readonly ShowcaseItem[]
 }

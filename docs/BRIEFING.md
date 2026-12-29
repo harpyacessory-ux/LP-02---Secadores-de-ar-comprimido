@@ -23,11 +23,11 @@ Este arquivo registra de onde veio cada coisa e onde a página se afasta do padr
 | Âncoras dos grupos           | `#refrigeracao` e `#adsorcao`, na vitrine. O caminho `/secadores-ar-comprimido` abre a mesma página |
 | Negativas e claims proibidos | `campaign` em `src/data/site.ts`; o `check:lp` falha se um claim proibido entrar na página          |
 
-| Família                         | Bloco que responde                    | Situação   |
-| ------------------------------- | ------------------------------------- | ---------- |
-| produto, modelo, marca          | vitrine e tabela técnica (CDAS HL)    | coberta    |
-| fornecedor, cotação e reposição | dados para enviar, selos e formulário | coberta    |
-| preço                           | nenhum: a página não fala de preço    | **lacuna** |
+| Família                         | Bloco que responde                 | Situação   |
+| ------------------------------- | ---------------------------------- | ---------- |
+| produto, modelo, marca          | vitrine                            | coberta    |
+| fornecedor, cotação e reposição | perguntas, selos e formulário      | coberta    |
+| preço                           | nenhum: a página não fala de preço | **lacuna** |
 
 ## Decisões do responsável
 
@@ -39,19 +39,23 @@ Este arquivo registra de onde veio cada coisa e onde a página se afasta do padr
 
 Mesmo desenho da LP 01. O título e o subtítulo são os do briefing; o corpo do título é um pouco menor, porque a linha "Parker por refrigeração" encostava na curva da foto. "Atendimento exclusivo para indústrias", do briefing, virou "Atendimento B2B para indústrias": "exclusivo" está nos claims proibidos.
 
+Em 29/12/2026 a foto dos produtos virou a da linha Parker enviada pelo responsável. Ela mostra também equipamentos fora desta página: o gerador de nitrogênio NITROSource, o secador de CO₂ e as torres Airtek.
+
 Os cinco cards de "O que você precisa resolver?" saem das aplicações do briefing e deixam o grupo certo selecionado na cotação.
 
 ## Vitrine
 
 Três secadores por refrigeração na primeira linha; o card azul da adsorção ocupa duas colunas, para os quatro secadores fecharem a grade. O título de um card pode ter uma ou duas linhas.
 
+Ao lado do título entra, desde 29/12/2026, a animação da Parker sobre o PoleStar Smart-E, enviada pelo responsável: 3min35, sem som, em repetição, com controles. Só é baixada quando aparece na tela. As comparações que o vídeo faz são da Parker.
+
 ## Tabela e dados para a cotação
 
-Só o CDAS HL (050 a 085) tem dados no material, por isso a tabela é dele. São três colunas e oito linhas. Os seis dados para a cotação são os do briefing.
+Retirados em 29/12/2026, a pedido do responsável. A tabela CDAS HL e o painel "Quais dados enviar" estão no histórico do git, no commit `132d7fa`. O padrão pede um bloco na fase de apoio: a dispensa está em `dispensas`, no `lp.manifest.json`, e o `check:lp` a mostra como aviso. As âncoras `#especificacoes` e `#identificar` deixaram de existir.
 
 ## Aplicações e perguntas
 
-Os quatro textos e as quatro perguntas são os do briefing.
+Os quatro textos e as quatro perguntas são os do briefing. O título das aplicações é o que o responsável pediu em 29/12/2026.
 
 ## Diferenciais
 
@@ -86,8 +90,9 @@ Os valores dos shortcodes são os padrões do plugin: o briefing não informou o
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `vitrine/produto-1` a `7.png`            | Pacote do cliente, recortadas rente e sem restos do fundo branco: SPS, PSE, DRD, CDAS HL, KA-MT, OFAS HL e PNEUDRI MX |
 | `LOGO.png`                               | A mesma da LP 01, do catálogo em PDF do site da PROFILTRO                                                             |
-| `heroBg.jpg`, `diferenciais/cenario.jpg` | **Ilustrativas:** os mesmos ambientes da LP 01                                                                        |
-| `heroProdutos.png`                       | **Montagem:** StarlettePlus-E e OFAS HL, com sombra                                                                   |
+| `heroBg.jpg`, `diferenciais/cenario.jpg` | **Ilustrativas:** os mesmos ambientes da LP 01; no topo, com a linha do piso mais alta                                |
+| `heroProdutos.png`                       | Foto da linha Parker enviada pelo responsável em 29/12/2026, sem o fundo branco                                       |
+| `vitrine/polestar-smart-e.mp4` e `.jpg`  | Animação da Parker enviada pelo responsável, reduzida para 854×480, e um quadro dela como capa                        |
 | `diferenciais/pessoa.png`                | **Montagem:** CDAS HL e PoleStar Smart, com sombra e reflexo                                                          |
 | `aplicacoes/aplicacao-1, 3, 4.png`       | **Montagem:** produtos do pacote sobre ambientes desfocados                                                           |
 | `aplicacoes/aplicacao-2.png`             | Foto de seleção de maçãs do site da PROFILTRO, só recortada                                                           |
@@ -121,7 +126,7 @@ As montagens são ilustrativas: não mostram uma instalação da PROFILTRO, e o 
 
 ## Estado da entrega
 
-- [x] `check:lp`, lint, prettier, tipos e as duas builds passam em 23/12/2026
+- [x] `check:lp`, lint, prettier, tipos e as duas builds passam em 29/12/2026
 - [x] Padrão B2 versão `2.8.0`
 - [ ] Destino dos leads configurado
 

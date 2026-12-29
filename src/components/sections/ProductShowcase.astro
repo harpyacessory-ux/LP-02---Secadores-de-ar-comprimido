@@ -3,12 +3,14 @@
  * Vitrine de produtos no visual que o responsável pediu por imagem em 22/12/2026 (docs/BRIEFING.md, "Vitrine").
  * Substitui o componente da biblioteca B2; `npm run compose` com `--force` traz o original de volta.
  *
+ * O vídeo ao lado do título é pedido de 29/12/2026.
+ *
  * Uma grade só: o primeiro grupo tem cabeçalho próprio e cada grupo seguinte entra como cartão azul, antes dos
  * seus produtos. No desktop o cartão azul ocupa duas colunas: com três secadores por refrigeração e quatro por
  * adsorção, as três linhas da grade fecham sem buraco.
  * Todo cartão abre a cotação com o produto já escolhido.
  */
-import { Image } from 'astro:assets'
+import { getImage, Image } from 'astro:assets'
 import Section from '@components/Section.astro'
 import Icon from '@components/Icon.astro'
 import SectionHeader from '@components/SectionHeader.astro'
@@ -40,24 +42,7 @@ const shelves = groups.map((group) => ({
 const [first] = shelves
 if (!first) throw new Error('vitrine: precisa de pelo menos um grupo.')
 
-/** Malha de pontos ao lado do título: quantos pontos tem cada linha. */
-const dots = [8, 9, 11, 12, 11, 12, 11].flatMap((count, row) =>
-  Array.from({ length: count }, (_, col) => ({
-    x: 22.4 + col * 22.1,
-    y: 94.9 + row * 22.3,
-    r: 1 + Math.min(col, 7) * 0.15,
-    opacity: 0.25 + Math.min(col, 7) * 0.107,
-  })),
-)
-
-/** Linhas de fluxo: altura de saída, altura de chegada e força do traço. */
-const flows = [
-  { from: 177.6, to: 17.7, opacity: 0.55 },
-  { from: 184.4, to: 43, opacity: 0.6 },
-  { from: 192, to: 67.5, opacity: 0.7 },
-  { from: 199.2, to: 92.4, opacity: 0.8 },
-  { from: 205, to: 117.7, opacity: 1 },
-]
+const capa = await getImage({ src: showcase.video.poster, format: 'webp' })
 ---
 
 <Section
@@ -67,66 +52,48 @@ const flows = [
   container={false}
   class="seam-end z-[2] overflow-hidden"
 >
-  {/* Ar que sai da malha de pontos e segue em linhas até a borda da tela */}
-  <svg
-    class="pointer-events-none absolute top-[3.6rem] right-0 hidden w-[41vw] max-w-[50rem] xl:block"
-    viewBox="0 0 686 280"
-    fill="none"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="fluxo" gradientUnits="userSpaceOnUse" x1="205" x2="686">
-        <stop stop-color="#2f86ee" stop-opacity="0"></stop>
-        <stop offset="0.2" stop-color="#2f86ee" stop-opacity="0.45"></stop>
-        <stop offset="0.45" stop-color="#2f86ee" stop-opacity="0.8"></stop>
-        <stop offset="0.8" stop-color="#2f86ee" stop-opacity="0.4"></stop>
-        <stop offset="1" stop-color="#2f86ee" stop-opacity="0.08"></stop>
-      </linearGradient>
-    </defs>
-    {flows.map(({ from, to, opacity }, i) => (
-      <path
-        d={`M205 ${from}H${245 + i * 5}C${370 + i * 5} ${from} ${400 + i * 5} ${to} 553 ${to}H686`}
-        stroke="url(#fluxo)"
-        stroke-width="1.1"
-        opacity={opacity}
-      />
-    ))}
-    <path
-      d="M265 207H330C440 207 470 265.5 565 265.5H686"
-      stroke="url(#fluxo)"
-      opacity="0.4"
-    ></path>
-    {dots.map(({ x, y, r, opacity }) => (
-      <circle
-        cx={x.toFixed(1)}
-        cy={y.toFixed(1)}
-        r={r.toFixed(2)}
-        fill="#0b6fe0"
-        opacity={opacity.toFixed(2)}
-      />
-    ))}
-  </svg>
-
   <div class="relative mx-auto max-w-top px-6 lg:px-10">
-    <div class="lg:pl-8">
-      <SectionHeader
-        eyebrow={showcase.eyebrow}
-        title={showcase.title}
-        text={showcase.text}
-        accent="blue"
-      />
-    </div>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-center lg:gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,min(44vw,38rem))] xl:gap-12">
+      <div>
+        <div class="lg:pl-8">
+          <SectionHeader
+            eyebrow={showcase.eyebrow}
+            title={showcase.title}
+            text={showcase.text}
+            accent="blue"
+          />
+        </div>
 
-    <div
-      id={first.group.anchor}
-      class="relative mt-9 scroll-mt-8 pl-5 before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-[2px] before:bg-linear-to-b before:from-[#147ce4] before:to-[#02498f] sm:mt-11 lg:pl-8 lg:before:left-2 lg:before:w-2"
-    >
-      <h3 class="font-display text-[1.45rem] leading-tight font-extrabold tracking-[-0.02em] text-brand-ink sm:text-[1.7rem] xl:text-[clamp(1.8rem,2.2vw,2.2rem)]">
-        {first.group.label}
-      </h3>
-      <p class="mt-1 font-sans text-[15px] leading-relaxed text-ink/85 sm:text-base xl:text-[clamp(1rem,1.13vw,1.15rem)]">
-        {first.group.text}
-      </p>
+        <div
+          id={first.group.anchor}
+          class="relative mt-8 scroll-mt-8 pl-5 before:absolute before:inset-y-1 before:left-0 before:w-1.5 before:rounded-[2px] before:bg-linear-to-b before:from-[#147ce4] before:to-[#02498f] lg:pl-8 lg:before:left-2 lg:before:w-2"
+        >
+          <h3 class="font-display text-[1.45rem] leading-tight font-extrabold tracking-[-0.02em] text-brand-ink sm:text-[1.7rem] xl:text-[clamp(1.8rem,2.2vw,2.2rem)]">
+            {first.group.label}
+          </h3>
+          <p class="mt-1 font-sans text-[15px] leading-relaxed text-ink/85 sm:text-base xl:text-[clamp(1rem,1.13vw,1.15rem)]">
+            {first.group.text}
+          </p>
+        </div>
+      </div>
+
+      {/* Só começa quando aparece na tela (script abaixo); os controles deixam parar. */}
+      <div class="showcase-video relative">
+        <video
+          data-showcase-video
+          class="relative block aspect-video w-full rounded-2xl bg-[#111216] object-cover shadow-[0_28px_50px_-28px_rgba(2,38,89,0.75)] xl:rounded-[20px]"
+          src={showcase.video.src}
+          poster={capa.src}
+          width="640"
+          height="360"
+          preload="none"
+          aria-label={showcase.video.label}
+          controls
+          muted
+          loop
+          playsinline
+        ></video>
+      </div>
     </div>
 
     <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-8 lg:auto-rows-fr lg:grid-cols-3">
@@ -218,6 +185,29 @@ const flows = [
   </div>
 </Section>
 
+<script>
+  /* Toca quando aparece e para fora da tela. Quem pausou não vê o vídeo voltar sozinho. */
+  const video = document.querySelector<HTMLVideoElement>('[data-showcase-video]')
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let visivel = false
+    let pausadoPelaPessoa = false
+    video.addEventListener('pause', () => {
+      if (visivel) pausadoPelaPessoa = true
+    })
+    video.addEventListener('play', () => {
+      pausadoPelaPessoa = false
+    })
+    new IntersectionObserver(
+      ([entry]) => {
+        visivel = Boolean(entry?.isIntersecting)
+        if (!visivel) video.pause()
+        else if (!pausadoPelaPessoa) video.play().catch(() => {})
+      },
+      { threshold: 0.4 },
+    ).observe(video)
+  }
+</script>
+
 <style>
   .showcase-card {
     background: linear-gradient(100deg, #e6eef6 0%, #eff4f9 46%, #f3f7fb 100%);
@@ -281,5 +271,18 @@ const flows = [
     .group-card:hover {
       transform: none;
     }
+  }
+
+  /* Pontos atrás do canto do vídeo, no lugar da malha que ficava ali */
+  .showcase-video::before {
+    content: '';
+    position: absolute;
+    top: -1.4rem;
+    right: -1.4rem;
+    width: 11rem;
+    height: 8rem;
+    background: radial-gradient(circle, #0b6fe0 1.5px, transparent 2px) 0 0 / 18px 18px;
+    mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to bottom left, black 30%, transparent 80%);
   }
 </style>

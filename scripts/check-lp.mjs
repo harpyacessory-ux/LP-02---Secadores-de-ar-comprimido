@@ -550,7 +550,7 @@ const FIXED_ASSET_SPECS = [
   // Topo claro desta LP: logo horizontal, foto 16:9 e produtos recortados em camada própria.
   { dir: '.', match: 'LOGO', width: 480, height: 135, alpha: true },
   { dir: '.', match: 'heroBg', width: 1920, height: 1080, alpha: false },
-  { dir: '.', match: 'heroProdutos', width: 860, height: 1080, alpha: true },
+  { dir: '.', match: 'heroProdutos', width: 740, height: 530, alpha: true },
   { dir: 'brands', width: 400, height: 160, alpha: null },
 ]
 
@@ -710,6 +710,10 @@ if (!existsSync(MANIFEST)) {
 
 if (manifest) {
   const list = manifest.sections ?? []
+  /** Fases que o responsável mandou tirar desta LP: { fase: motivo }. Seguem à vista, como aviso. */
+  const dispensas = manifest.dispensas ?? {}
+  for (const [phase, motivo] of Object.entries(dispensas))
+    warn(MANIFEST, `fase "${phase}" dispensada nesta LP: ${motivo}`)
 
   /* B1. Ordem das fases ---------------------------------------------------- */
   {
@@ -729,6 +733,7 @@ if (manifest) {
   for (const phase of MID_PHASES) {
     const def = phaseById(phase)
     const inPhase = list.filter((s) => s.phase === phase)
+    if (dispensas[phase] && !inPhase.length) continue
     if (inPhase.length < def.min)
       fail(MANIFEST, `fase "${phase}" com ${inPhase.length} seção(ões); mínimo ${def.min}`)
     if (inPhase.length > def.max)
@@ -766,6 +771,8 @@ if (manifest) {
       ['segunda metade (cinza)', list.slice(cut)],
     ]) {
       const carriers = run.filter((s) => s.carriesNavy).length
+      // O bloco navy da primeira metade é o da fase de apoio: sem ela, a metade fica sem nenhum.
+      if (dispensas.apoio && run[0]?.tone === 'light' && carriers === 0) continue
       if (carriers !== 1)
         fail(
           MANIFEST,

@@ -1,13 +1,12 @@
 {
   "ficha": 1,
-  "gerado": "2026-12-23T14:46:23.265Z",
+  "gerado": "2026-12-29T18:24:34.519Z",
   "origem": "docs/FICHA-LP.md",
   "padrao": "2.8.0",
   "cliente": "PROFILTRO",
   "produto": "Secadores de ar comprimido",
   "composicao": [
     "vitrine",
-    "identificar",
     "aplicacoes",
     "diferenciais"
   ],
@@ -89,7 +88,7 @@
           "variantes com cotação",
           "variantes com reposição"
         ],
-        "responde": "identificar"
+        "responde": "perguntas"
       },
       {
         "nome": "preco",
@@ -264,54 +263,12 @@
         ]
       }
     },
-    "identificar": {
-      "dataExport": "supportPanel",
-      "data": "identificar.ts",
-      "conteudo": {
-        "eyebrow": "Suporte à especificação",
-        "title": "Quais dados enviar para a cotação?",
-        "microcopy": "Atendimento B2B para especificação e reposição.",
-        "text": "Envie os parâmetros da aplicação ou o modelo do secador atual. A seleção técnica parte desses dados.",
-        "items": [
-          {
-            "icon": "arrow-right",
-            "label": "Vazão",
-            "hint": "máxima, em m³/h ou cfm"
-          },
-          {
-            "icon": "gauge",
-            "label": "Pressão",
-            "hint": "mínima de operação, em bar g"
-          },
-          {
-            "icon": "thermometer",
-            "label": "Temperatura",
-            "hint": "máxima do ar na entrada"
-          },
-          {
-            "icon": "droplet",
-            "label": "Ponto de orvalho",
-            "hint": "o que o processo exige"
-          },
-          {
-            "icon": "sun",
-            "label": "Temperatura ambiente",
-            "hint": "máxima, no verão"
-          },
-          {
-            "icon": "barcode",
-            "label": "Secador atual",
-            "hint": "modelo ou código"
-          }
-        ]
-      }
-    },
     "aplicacoes": {
       "dataExport": "applications",
       "data": "aplicacoes.ts",
       "conteudo": {
         "eyebrow": "Seleção para seu processo",
-        "title": "Onde secar o ar comprimido",
+        "title": "O ar comprimido seco é fundamental em diversos processos",
         "text": "O ponto de orvalho muda conforme o uso: da rede geral da fábrica ao ar que toca o produto.",
         "items": [
           {
@@ -386,8 +343,12 @@
   },
   "fora": {
     "especificacoes": {
-      "veredicto": "completo",
-      "falta": null
+      "veredicto": "nao-se-aplica",
+      "falta": "retirado da página a pedido do responsável em 29/12/2026"
+    },
+    "identificar": {
+      "veredicto": "nao-se-aplica",
+      "falta": "retirado da página a pedido do responsável em 29/12/2026, junto com a tabela"
     },
     "perguntas": {
       "veredicto": "completo",
@@ -403,7 +364,7 @@
     },
     "processo": {
       "veredicto": "nao-se-aplica",
-      "falta": "o apoio aceita um só bloco navy e \"identificar\" está completo; as 4 etapas ainda dependem de o cliente confirmar o processo"
+      "falta": "a fase de apoio foi dispensada pelo responsável; as 4 etapas ainda dependem de o cliente confirmar o processo"
     },
     "segmentos": {
       "veredicto": "insuficiente",

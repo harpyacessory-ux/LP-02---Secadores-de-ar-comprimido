@@ -19,9 +19,9 @@ export interface Application {
 
 export const applications = {
   eyebrow: 'Seleção para seu processo',
-  title: 'Onde secar o ar comprimido',
+  title: 'O ar comprimido seco é fundamental em diversos processos',
   /** Trecho do título em azul. */
-  titleHighlight: 'ar comprimido',
+  titleHighlight: 'ar comprimido seco',
   text: 'O ponto de orvalho muda conforme o uso: da rede geral da fábrica ao ar que toca o produto.',
   items: [
     {
